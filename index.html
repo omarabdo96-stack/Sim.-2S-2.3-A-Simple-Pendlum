@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2.3A · The Simple Pendulum A — Mr / Omar Abd Al Hady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ================= INK & COBALT THEME ================= */
+:root{--bg:#fff;--card:#fff;--ink:#111;--muted:#5b5f6a;--blue:#1f4fd8;--shadow:#1f4fd8;--orange:#ff7a1a;--green:#0f9d58;--red:#d93025;--dot:#d9dce4;--btnsh:#111;--grid:rgba(17,17,17,.12)}
+[data-theme="dark"]{--bg:#0d0f14;--card:#151924;--ink:#f2f2f2;--muted:#a3a9b8;--blue:#5b84ff;--shadow:#1f4fd8;--dot:#232838;--btnsh:#000;--grid:rgba(242,242,242,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;font-weight:700;font-size:14px;line-height:1.35;
+ background-image:radial-gradient(var(--dot) 1.3px,transparent 1.5px);background-size:20px 20px}
+button,select,input{font-family:inherit;color:inherit}
+.wrap{max-width:1560px;margin:0 auto;padding:18px 20px 28px;display:flex;flex-direction:column;gap:28px}
+.panel{position:relative;border:4px solid var(--ink);background:var(--card);box-shadow:8px 8px 0 var(--shadow);padding:34px 16px 16px;min-width:0}
+.plabel{position:absolute;top:0;left:0;background:var(--ink);color:var(--card);font-weight:800;font-size:12px;letter-spacing:.14em;padding:3px 12px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+/* header */
+.hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 22px;padding:6px 0 2px}
+.hl,.hr{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap}
+.logo{display:inline-block;background:#111;color:#fff;border:3px solid var(--ink);transform:skewX(-6deg);box-shadow:5px 5px 0 var(--orange);padding:2px 18px 4px;font-family:'Lalezar','Cairo',sans-serif;font-size:32px;white-space:nowrap;line-height:1.25}
+.logo b{color:var(--orange);font-weight:400;margin:0 4px}
+.ltag{background:var(--blue);color:#fff;border:3px solid var(--ink);padding:2px 10px;font-weight:800;letter-spacing:.08em;font-size:13px;box-shadow:3px 3px 0 var(--btnsh)}
+.ltitle{font-family:'Lalezar','Cairo',sans-serif;font-size:34px;line-height:1.1}
+.phone{display:flex;align-items:center;gap:8px;border:3px solid var(--ink);background:var(--card);padding:4px 12px;box-shadow:4px 4px 0 var(--btnsh);font-family:'Lalezar','Cairo',sans-serif;font-size:21px}
+.phone svg{width:20px;height:20px;fill:var(--blue)}
+.btn{font-weight:800;font-size:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 13px;box-shadow:4px 4px 0 var(--btnsh);cursor:pointer;transition:none;line-height:1.2}
+.btn:hover{background:rgba(31,79,216,.10)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--btnsh)}
+.btn.pri,.btn.on{background:var(--blue);color:#fff}
+.btn:focus-visible,.tab:focus-visible,.ii:focus-visible{outline:3px dashed var(--orange);outline-offset:2px}
+.chip{position:relative}
+.chip .st{color:var(--orange);margin-right:4px}
+#dlist{display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(380px,92vw);max-height:60vh;overflow:auto;background:var(--card);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--shadow);padding:30px 12px 12px;z-index:60;text-align:left}
+#dlist.open{display:block}
+#dlist .di{border:2px solid var(--ink);padding:6px 8px;margin-bottom:8px;font-size:13px}
+#dlist .di.ok{border-color:var(--green)}
+#dlist .di b{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;font-size:17px}
+#dlist .dh{font-size:12px;letter-spacing:.1em;color:var(--muted);margin:8px 0 4px}
+/* layout */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:30px;align-items:start}
+.side{display:flex;flex-direction:column;gap:30px;min-width:0}
+@media(max-width:1000px){.main{grid-template-columns:1fr}.wrap{padding:14px 12px 24px}.ltitle{font-size:28px}}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px 8px;margin-bottom:12px}
+.tab{font-weight:800;font-size:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 11px;cursor:pointer}
+.tab:hover{background:rgba(31,79,216,.10)}
+.tab.on{background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--btnsh);transform:translate(-1px,-1px)}
+.shead h2{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;font-size:27px;margin:0;line-height:1.15}
+.shead .muted{font-size:13px;margin-bottom:8px}
+.cwrap{border:3px solid var(--ink);background:var(--card);line-height:0}
+canvas{display:block;touch-action:manipulation}
+.bar{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:14px;align-items:center}
+.bar .sep{width:3px;align-self:stretch;background:var(--ink);margin:0 4px}
+/* controls */
+#ctrls{max-height:600px;overflow:auto;padding:2px 8px 6px 2px}
+.grp{position:relative;border:2px solid var(--ink);padding:26px 10px 8px;margin:6px 0 16px}
+.gt{position:absolute;top:-1px;left:-1px;background:var(--ink);color:var(--card);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:1px 9px}
+.srow{margin-bottom:10px}
+.stop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sl{font-size:14px}
+.sv b{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;font-size:25px;color:var(--blue)}
+.sv i{font-style:normal;font-size:13px;color:var(--muted);margin-left:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;margin:9px 0 4px;background:var(--card);border:3px solid var(--ink);border-radius:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:28px;background:var(--blue);border:3px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 var(--btnsh)}
+input[type=range]::-moz-range-thumb{width:14px;height:22px;background:var(--blue);border:3px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 var(--btnsh)}
+select{width:100%;margin-top:4px;font-weight:800;font-size:14px;background:var(--card);border:3px solid var(--ink);border-radius:0;padding:6px 8px}
+.brow{display:flex;flex-wrap:wrap;gap:9px;margin:4px 4px 10px 0}
+/* equations */
+.eq{position:relative;border:2px solid var(--ink);background:var(--card);padding:6px 34px 6px 10px;margin-bottom:12px;box-shadow:4px 4px 0 var(--shadow)}
+.eq.force{box-shadow:4px 4px 0 var(--orange)}
+.eq .ef{font-size:16px}
+.eq .lv{font-size:13px;color:var(--blue);min-height:18px}
+.ii{position:absolute;top:5px;right:6px;font-size:17px;cursor:help;color:var(--muted);width:24px;text-align:center}
+.ii:hover::after,.ii:focus::after{content:attr(data-tip);position:absolute;right:0;top:26px;width:240px;background:#111;color:#fff;border:2px solid #fff;padding:7px 9px;font-size:13px;font-weight:700;z-index:40;text-align:left}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:18px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{border:3px solid var(--ink);background:var(--card);padding:6px 10px 6px;box-shadow:5px 5px 0 var(--shadow)}
+.cl{font-size:13px;color:var(--muted)}
+.cv b{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;font-size:32px;color:var(--blue);line-height:1.1}
+.cv i{font-style:normal;font-size:13px;color:var(--muted);margin-left:5px}
+.gwrap{border:3px solid var(--ink);background:var(--card)}
+#extra{margin-top:14px}
+.tbl{border-collapse:collapse;width:100%;max-width:640px;margin-top:4px}
+.tbl th,.tbl td{border:2px solid var(--ink);padding:3px 10px;text-align:center;font-size:14px}
+.tbl th{background:var(--ink);color:var(--card);font-size:13px}
+.tbl tr.ok td{background:rgba(15,157,88,.16)}
+/* mistakes */
+.strip{position:relative;border:3px solid var(--ink);background:var(--card);padding:30px 14px 14px;box-shadow:5px 5px 0 var(--shadow)}
+.strip .plabel{font-size:12px}
+.flips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media(max-width:1200px){.flips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.flips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fc{perspective:800px;height:104px;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.fci{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;border:3px solid;padding:6px 9px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:13px;font-weight:800;display:flex;flex-direction:column;justify-content:center;background:var(--card);color:var(--ink)}
+.fa{border-color:var(--red);box-shadow:3px 3px 0 var(--red)}
+.fb{border-color:var(--green);box-shadow:3px 3px 0 var(--green);transform:rotateY(180deg)}
+.fa .mk{color:var(--red);font-family:'Lalezar','Cairo',sans-serif;font-size:20px;line-height:1}
+.fb .mk{color:var(--green);font-family:'Lalezar','Cairo',sans-serif;font-size:20px;line-height:1}
+.laws{margin-top:14px;font-size:14px}
+.laws b{background:var(--ink);color:var(--card);padding:1px 8px;margin-right:8px;font-size:12px;letter-spacing:.1em}
+.foot{text-align:center;font-size:14px;padding:6px;color:var(--muted)}
+.foot b{color:var(--ink)}
+/* toasts */
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:12px;z-index:80;pointer-events:none}
+.toast{width:min(340px,88vw);background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--shadow);padding:30px 12px 10px;position:relative;transform:translateX(120%);transition:transform .35s ease-out}
+.toast.in{transform:none}
+.toast .tt{position:absolute;top:0;left:0;background:#111;color:#fff;font-size:11px;letter-spacing:.14em;padding:3px 10px;border-right:3px solid var(--blue)}
+.toast .row{display:flex;gap:10px;align-items:flex-start}
+.toast .star{flex:none;width:28px;height:28px;background:var(--orange);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;color:#111;font-size:15px}
+.toast h4{margin:0;font-family:'Lalezar','Cairo',sans-serif;font-weight:400;font-size:21px;line-height:1.1}
+.toast p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ HEADER ============ -->
+<header class="hdr">
+  <div class="hl">
+    <div class="logo">Mr <b>/</b> Omar Abd Al Hady</div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <span class="ltag">LESSON 2.3A</span>
+      <span class="ltitle">The Simple Pendulum A</span>
+    </div>
+  </div>
+  <div class="hr">
+    <div class="phone"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>01550079074</div>
+    <div class="chip"><button class="btn" id="chip" title="Hidden discoveries"><span class="st">★</span><span id="chipn">0/0</span></button><div id="dlist"><span class="plabel">DISCOVERIES</span><div id="dbody"></div></div></div>
+    <button class="btn" id="btnTheme" title="Dark mode">🌙</button>
+    <button class="btn pri" id="btnFs" title="Full screen (F)"><span id="fsIcon">⛶</span> Full screen</button>
+  </div>
+</header>
+
+<!-- ============ SIMULATION + SIDE ============ -->
+<div class="main">
+  <section class="panel" id="simPanel">
+    <span class="plabel">SIMULATION</span>
+    <div class="tabs" id="tabs"></div>
+    <div class="shead"><h2 id="sTitle"></h2><div class="muted" id="sCap"></div></div>
+    <div class="cwrap" id="sceneWrap"><canvas id="scene"></canvas></div>
+    <div class="bar">
+      <button class="btn pri" id="btnPlay">⏸ Pause</button>
+      <button class="btn" id="btnReset">↺ Reset</button>
+      <button class="btn" id="btnSlow">Slow ×0.25</button>
+      <span class="sep"></span>
+      <span id="tgls" style="display:flex;gap:10px;flex-wrap:wrap"></span>
+    </div>
+  </section>
+  <div class="side">
+    <section class="panel"><span class="plabel">CONTROLS</span><div id="ctrls"></div></section>
+    <section class="panel"><span class="plabel">LIVE EQUATIONS</span><div id="eqs"></div></section>
+  </div>
+</div>
+
+<!-- ============ GRAPH ============ -->
+<section class="panel">
+  <span class="plabel">LIVE GRAPH</span>
+  <div class="cards" id="cards"></div>
+  <div class="gwrap" id="graphWrap"><canvas id="graph"></canvas></div>
+  <div id="extra"></div>
+</section>
+
+<!-- ============ COMMON MISTAKES ============ -->
+<section class="strip">
+  <span class="plabel">COMMON MISTAKES</span>
+  <div class="flips" id="flips"></div>
+  <div class="laws"><b>LAWS TO REMEMBER</b>F = −mg sinθ ≈ −(mg/L)s · s = Lθ · k = mg/L · T = 2π√(L/g), ω = √(g/L), f = 1/T · T = t/n</div>
+</section>
+
+<div class="foot"><b>Mr / Omar Abd Al Hady</b> · 01550079074</div>
+</div>
+<div id="toasts"></div>
+
+<script>
+/* =====================================================================
+   Lesson 2.3A · The Simple Pendulum A — All-in-One simulator
+   Plain HTML + CSS + vanilla JS. No libraries (Google Fonts only).
+   Motion is ALWAYS integrated with the exact equation  θ'' = −(g/L)·sinθ.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---------- tiny helpers ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+const D2R=Math.PI/180, PI=Math.PI, TAU=2*Math.PI, G=9.8;
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const f=(x,d)=>Number(x).toFixed(d==null?2:d);
+const lal=n=>n+'px Lalezar, Cairo, sans-serif';
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+/* ---------- canvas colours (read from CSS so dark mode works) ---------- */
+let C={};
+function readColors(){
+  const cs=getComputedStyle(document.documentElement),g=n=>cs.getPropertyValue(n).trim();
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  C={ink:g('--ink'),card:g('--card'),blue:g('--blue'),shadow:'#1f4fd8',muted:g('--muted'),grid:g('--grid'),
+     orange:'#ff7a1a',green:'#0f9d58',red:'#d93025',dense:dark?'#cfd6e6':'#2a2f3a',dark:dark};
+}
+
+/* ---------- global state ---------- */
+const S={tab:0,playing:true,slow:false};
+let MSG=null;
+function setMsg(lines,col,sec){MSG={lines:lines,col:col||'blue',until:performance.now()+(sec||30)*1000};}
+
+/* ---------- discoveries ---------- */
+const DISC=[
+ {id:'t1m',tab:1,title:"Mass doesn't matter",text:'Light and heavy bobs with the same L stay together, oscillation after oscillation.'},
+ {id:'t1l',tab:1,title:'Longer rope, slower swing',text:'The swing on the longer rope takes longer for each oscillation.'},
+ {id:'t1p',tab:1,title:'Prediction check',text:'Neither mass nor a small amplitude changes the period.'},
+ {id:'t2c',tab:2,title:'Measure to the centre',text:'L is from the support to the centre of the bob, not just the thread.'},
+ {id:'t2o',tab:2,title:'One full oscillation',text:'The bob must come back to the same extreme: A → O → B → O → A.'},
+ {id:'t2m',tab:2,title:'Count many, divide',text:'Timing many oscillations and dividing (T = t/n) gives a more accurate period.'},
+ {id:'t2n',tab:2,title:'Not every swinging thing',text:'A big light ball, a rod or a spring is not an ideal simple pendulum.'},
+ {id:'t3t',tab:3,title:"Tension can't restore",text:'The tension is perpendicular to the path, so it cannot pull the bob along the arc.'},
+ {id:'t3s',tab:3,title:'Minus means toward O',text:'The force is always opposite to the displacement: the arrow flips as the bob crosses O.'},
+ {id:'t3z',tab:3,title:'Zero force, top speed',text:'At O: θ = 0, F = 0 and v is maximum.'},
+ {id:'t3e',tab:3,title:'Ends: still but pulled hardest',text:'At the extremes v = 0 and the restoring force is maximum.'},
+ {id:'t3m',tab:3,title:'Mass-free acceleration',text:'a = g sinθ: doubling m doubles F but not a.'},
+ {id:'t3q',tab:3,title:'Q9 solved',text:'0.20 kg at 30°: F = mg sinθ = 0.98 N.'},
+ {id:'t4a',tab:4,title:'Below 10°, sinθ ≈ θ',text:'The difference is under 0.5%, so the pendulum is SHM.'},
+ {id:'t4b',tab:4,title:'Big angle, not SHM',text:'At 45°–60° the real pendulum lags the SHM model: periodic but not SHM.'},
+ {id:'t4r',tab:4,title:'Radians only',text:'sinθ ≈ θ works only with θ in radians; in degrees it is nonsense.'},
+ {id:'t4o',tab:4,title:'One radian',text:'An arc equal to the radius L means θ = 1 rad = 57.3°.'},
+ {id:'t4k',tab:4,title:'Pendulum = spring',text:'For small angles the pendulum acts like a spring with k = mg/L.'},
+ {id:'t4s',tab:4,title:'Arc from angle',text:'s = Lθ: 1.2 m × 0.05 rad = 0.06 m.'},
+ {id:'t5m',tab:5,title:'The mass cancels',text:'m is in the restoring force and in the inertia, so it cancels: T does not depend on mass.'},
+ {id:'t5i',tab:5,title:'Isochronism',text:'For small oscillations the period stays the same whatever the amplitude.'},
+ {id:'t5f',tab:5,title:'Four times longer, twice the time',text:'T ∝ √L: quadruple L → double T.'},
+ {id:'t5w',tab:5,title:'Weaker gravity, slower swing',text:'T ∝ 1/√g: on the Moon the same pendulum is about 2.5× slower.'},
+ {id:'t5t',tab:5,title:"Material doesn't matter",text:'Any small dense bob gives the same period.'},
+ {id:'t5s',tab:5,title:'Straight line T² vs L',text:'T² is proportional to L.'},
+ {id:'t5u',tab:5,title:'Seconds, as a period must be',text:'√(L/g) has the unit of time.'}
+];
+let found={};
+try{found=JSON.parse(lsGet('pend23a_found')||'{}')||{};}catch(e){found={};}
+function updChip(){$('#chipn').textContent=Object.keys(found).filter(k=>DISC.some(d=>d.id===k)).length+'/'+DISC.length;}
+function award(id){
+  if(found[id])return; const d=DISC.find(x=>x.id===id); if(!d)return;
+  found[id]=1; lsSet('pend23a_found',JSON.stringify(found)); updChip(); toast(d); buildDList();
+}
+function toast(d){
+  const t=el('div','toast','<div class="tt">SYSTEM · NEW DISCOVERY</div><div class="row"><div class="star">★</div><div><h4></h4><p></p></div></div>');
+  t.querySelector('h4').textContent=d.title; t.querySelector('p').textContent=d.text;
+  $('#toasts').append(t); requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('in')));
+  setTimeout(()=>{t.classList.remove('in');setTimeout(()=>t.remove(),450);},4200);
+}
+function buildDList(){
+  const b=$('#dbody'); let h='';
+  for(let tb=1;tb<=5;tb++){
+    h+='<div class="dh">TAB '+tb+' · '+TABS[tb-1].name.replace(/^\d · /,'').toUpperCase()+'</div>';
+    DISC.filter(d=>d.tab===tb).forEach(d=>{
+      h+=found[d.id]?'<div class="di ok"><b>★ '+d.title+'</b><br>'+d.text+'</div>':'<div class="di muted">Hidden – keep experimenting…</div>';
+    });
+  }
+  b.innerHTML=h;
+}
+
+/* ---------- canvases ---------- */
+const cv=$('#scene'),cx=cv.getContext('2d'),gv=$('#graph'),gx=gv.getContext('2d');
+let SW=800,SH=540,GW=800,GH=300;
+function fit(c,w,h){const d=window.devicePixelRatio||1;c.width=Math.round(w*d);c.height=Math.round(h*d);c.style.width=w+'px';c.style.height=h+'px';c.getContext('2d').setTransform(d,0,0,d,0,0);}
+function resize(){
+  SW=Math.max(280,$('#sceneWrap').clientWidth); SH=window.innerWidth<700?420:540; fit(cv,SW,SH);
+  GW=Math.max(280,$('#graphWrap').clientWidth); GH=window.innerWidth<700?250:300; fit(gv,GW,GH);
+}
+
+/* ---------- drawing helpers (manga ink style) ---------- */
+function line(g,x1,y1,x2,y2,col,lw,dash){g.save();g.strokeStyle=col;g.lineWidth=lw||2;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.restore();}
+function circ(g,x,y,r,fill,stroke,lw,dash){g.save();g.beginPath();g.arc(x,y,r,0,TAU);if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||3;g.setLineDash(dash||[]);g.stroke();}g.restore();}
+function bobS(g,x,y,r,fill,stroke,lw){circ(g,x+4,y+4,r,C.shadow);circ(g,x,y,r,fill,stroke||C.ink,lw||3);}
+function txt(g,s,x,y,o){o=o||{};g.save();g.font=o.font||('800 '+(o.size||14)+'px Cairo, sans-serif');g.fillStyle=o.col||C.ink;g.textAlign=o.al||'left';g.textBaseline=o.bl||'middle';g.fillText(s,x,y);g.restore();}
+function tag(g,s,x,y,o){
+  o=o||{};g.save();g.font=o.font||'800 13px Cairo, sans-serif';const pad=o.pad==null?9:o.pad,w=g.measureText(s).width+pad*2,h=o.h||22;
+  const x0=o.al==='center'?x-w/2:o.al==='right'?x-w:x;
+  if(o.sh){g.fillStyle=C.shadow;g.fillRect(x0+3,y-h/2+3,w,h);}
+  g.fillStyle=o.bg||C.card;g.fillRect(x0,y-h/2,w,h);g.strokeStyle=o.bd||C.ink;g.lineWidth=o.lw||2;g.strokeRect(x0,y-h/2,w,h);
+  g.fillStyle=o.col||C.ink;g.textBaseline='middle';g.textAlign='left';g.fillText(s,x0+pad,y+1);g.restore();return w;
+}
+function arrow(g,x1,y1,x2,y2,col,lw,dash){
+  lw=lw||5;const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);if(len<4)return;
+  const ux=dx/len,uy=dy/len,hl=Math.min(len*.7,10+lw*1.7),hw=hl*.55,bx=x2-ux*hl*.8,by=y2-uy*hl*.8;
+  g.save();g.lineCap='butt';
+  if(!dash)line(g,x1,y1,bx,by,C.ink,lw+4);
+  line(g,x1,y1,bx,by,col,lw,dash);
+  g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-ux*hl-uy*hw,y2-uy*hl+ux*hw);g.lineTo(x2-ux*hl+uy*hw,y2-uy*hl-ux*hw);g.closePath();
+  g.fillStyle=col;g.fill();g.strokeStyle=C.ink;g.lineWidth=2.5;g.setLineDash([]);g.lineJoin='miter';g.stroke();g.restore();
+}
+function hatch(g,x,y,w,h,sp){
+  sp=sp||9;g.save();g.fillStyle=C.card;g.fillRect(x,y,w,h);g.beginPath();g.rect(x,y,w,h);g.clip();
+  g.strokeStyle=C.ink;g.lineWidth=1.5;g.beginPath();for(let i=-h;i<w;i+=sp){g.moveTo(x+i,y+h);g.lineTo(x+i+h,y);}g.stroke();g.restore();
+  g.save();g.strokeStyle=C.ink;g.lineWidth=3;g.strokeRect(x,y,w,h);g.restore();
+}
+function wrap(g,s,mw){const ws=s.split(' ');const out=[];let cur='';ws.forEach(w=>{const t=cur?cur+' '+w:w;if(g.measureText(t).width>mw&&cur){out.push(cur);cur=w;}else cur=t;});if(cur)out.push(cur);return out;}
+function drawMsg(g,w,h){
+  if(!MSG)return; if(performance.now()>MSG.until){MSG=null;return;}
+  g.save();g.font='800 15px Cairo, sans-serif';let bw=0;MSG.lines.forEach(l=>bw=Math.max(bw,g.measureText(l).width));bw=Math.min(bw+30,w-16);
+  const bh=MSG.lines.length*22+14,x=(w-bw)/2,y=h-bh-10,col=MSG.col==='green'?C.green:MSG.col==='red'?C.red:C.blue;
+  g.fillStyle=col;g.fillRect(x+5,y+5,bw,bh);g.fillStyle=C.card;g.fillRect(x,y,bw,bh);g.strokeStyle=C.ink;g.lineWidth=3;g.strokeRect(x,y,bw,bh);
+  g.fillStyle=C.ink;g.textBaseline='middle';g.textAlign='center';MSG.lines.forEach((l,i)=>g.fillText(l,w/2,y+18+i*22,bw-14));g.restore();
+}
+
+/* ---------- graph helpers ---------- */
+const mapX=(b,xr,x)=>b.x+(x-xr[0])/(xr[1]-xr[0])*b.w;
+const mapY=(b,yr,y)=>b.y+b.h-(y-yr[0])/(yr[1]-yr[0])*b.h;
+function niceStep(r,n){const raw=r/n,p=Math.pow(10,Math.floor(Math.log10(raw))),q=raw/p;return(q<1.5?1:q<3.5?2:q<7.5?5:10)*p;}
+function tk(v,st){const d=st>=1?0:Math.min(3,Math.ceil(-Math.log10(st)+1e-9));return (Math.abs(v)<1e-9?0:v).toFixed(d);}
+function drawAxes(g,b,xr,yr,o){
+  o=o||{};g.save();g.fillStyle=C.card;g.fillRect(b.x,b.y,b.w,b.h);g.font='700 12px Cairo, sans-serif';g.lineWidth=1;
+  const sx=niceStep(xr[1]-xr[0],7),sy=niceStep(yr[1]-yr[0],5);
+  g.strokeStyle=C.grid;g.fillStyle=C.muted;g.textAlign='center';g.textBaseline='top';
+  for(let x=Math.ceil(xr[0]/sx-1e-9)*sx;x<=xr[1]+1e-9;x+=sx){const X=Math.round(mapX(b,xr,x))+.5;g.beginPath();g.moveTo(X,b.y);g.lineTo(X,b.y+b.h);g.stroke();g.fillText(tk(x,sx),X,b.y+b.h+4);}
+  g.textAlign='right';g.textBaseline='middle';
+  for(let y=Math.ceil(yr[0]/sy-1e-9)*sy;y<=yr[1]+1e-9;y+=sy){const Y=Math.round(mapY(b,yr,y))+.5;g.beginPath();g.moveTo(b.x,Y);g.lineTo(b.x+b.w,Y);g.stroke();g.fillText(tk(y,sy),b.x-6,Y);}
+  if(yr[0]<0&&yr[1]>0){const Y=mapY(b,yr,0);g.strokeStyle=C.ink;g.lineWidth=1.5;g.beginPath();g.moveTo(b.x,Y);g.lineTo(b.x+b.w,Y);g.stroke();}
+  if(o.right){const r=o.right,s2=niceStep(r.yr[1]-r.yr[0],5);g.fillStyle=C.blue;g.textAlign='left';
+    for(let y=Math.ceil(r.yr[0]/s2-1e-9)*s2;y<=r.yr[1]+1e-9;y+=s2){g.fillText(tk(y,s2),b.x+b.w+6,mapY(b,r.yr,y));}
+    g.save();g.translate(b.x+b.w+48,b.y+b.h/2);g.rotate(Math.PI/2);g.textAlign='center';g.fillText(r.label,0,0);g.restore();}
+  g.strokeStyle=C.ink;g.lineWidth=2.5;g.strokeRect(b.x,b.y,b.w,b.h);
+  g.fillStyle=C.ink;g.textAlign='center';g.textBaseline='middle';g.font='800 13px Cairo, sans-serif';
+  if(o.xl)g.fillText(o.xl,b.x+b.w/2,b.y+b.h+32);
+  if(o.yl){g.save();g.translate(14,b.y+b.h/2);g.rotate(-Math.PI/2);g.fillStyle=o.ylc||C.ink;g.fillText(o.yl,0,0);g.restore();}
+  g.restore();
+}
+function poly(g,b,xr,yr,rows,ci,col,lw,dash){
+  g.save();g.beginPath();g.rect(b.x,b.y,b.w,b.h);g.clip();g.strokeStyle=col;g.lineWidth=lw||3;g.setLineDash(dash||[]);g.lineJoin='round';g.beginPath();
+  rows.forEach((r,i)=>{const X=mapX(b,xr,r[0]),Y=mapY(b,yr,r[ci]);if(i)g.lineTo(X,Y);else g.moveTo(X,Y);});g.stroke();g.restore();
+}
+function legend(g,items,x,y){items.forEach((it,i)=>{const yy=y+i*22;g.save();g.strokeStyle=it.c;g.lineWidth=4;g.setLineDash(it.d||[]);g.beginPath();g.moveTo(x,yy);g.lineTo(x+26,yy);g.stroke();g.restore();txt(g,it.l,x+32,yy,{size:13});});}
+
+/* ---------- physics: exact pendulum, RK4 for θ'' = −k·sinθ ---------- */
+function rk4(th,w,k,h){
+  const a1=-k*Math.sin(th),th2=th+.5*h*w,w2=w+.5*h*a1,a2=-k*Math.sin(th2),th3=th+.5*h*w2,w3=w+.5*h*a2,a3=-k*Math.sin(th3),th4=th+h*w3,w4=w+h*a3,a4=-k*Math.sin(th4);
+  return [th+h/6*(w+2*w2+2*w3+w4),w+h/6*(a1+2*a2+2*a3+a4)];
+}
+/* a pendulum scene "swing" drawn as a manga garden swing */
+function swing(g,px,py,th,Lpx,r,fill,stroke,lw){
+  const s=Math.sin(th),c=Math.cos(th),bx=px+s*Lpx,by=py+c*Lpx,nx=c,ny=-s,hw=r+7,sx=bx+s*(r+2),sy=by+c*(r+2);
+  // shadow
+  g.save();g.translate(sx+4,sy+4);g.rotate(-th);g.fillStyle=C.shadow;g.fillRect(-hw-3,-3,2*hw+6,8);g.restore();
+  circ(g,bx+4,by+4,r,C.shadow);
+  g.save();g.strokeStyle=C.ink;g.lineWidth=3;
+  [-1,1].forEach(sg=>{g.beginPath();g.moveTo(px+sg*hw,py);g.lineTo(sx+nx*sg*hw,sy+ny*sg*hw);g.stroke();});g.restore();
+  g.save();g.translate(sx,sy);g.rotate(-th);g.fillStyle=C.card;g.fillRect(-hw-3,-3,2*hw+6,8);g.strokeStyle=C.ink;g.lineWidth=3;g.strokeRect(-hw-3,-3,2*hw+6,8);g.restore();
+  circ(g,bx,by,r,fill,stroke||C.ink,lw||3);
+  return {x:bx,y:by};
+}
+function angArc(g,px,py,th,rad,col,label){
+  if(Math.abs(th)<.004)return;const a=Math.PI/2;g.save();g.strokeStyle=col;g.lineWidth=3;g.beginPath();
+  if(th>0)g.arc(px,py,rad,a-th,a);else g.arc(px,py,rad,a,a-th);g.stroke();g.restore();
+  const m=a-th/2;txt(g,label,px+Math.cos(m)*(rad+16),py+Math.sin(m)*(rad+16),{size:13,col:col===C.orange?C.ink:col,al:'center'});
+}
+
+/* =====================================================================
+   TAB 1 · Two Swings
+   ===================================================================== */
+const T1={
+ name:'1 · Two Swings',title:'Two Swings — the phenomenon',cap:'Lesson p. 2–3',
+ groups:[
+  {title:'Garden swings',items:[
+   {t:'s',k:'L',label:'Rope length L',min:.5,max:4,step:.05,d:1.5,u:'m',dec:2},
+   {t:'s',k:'th0',label:'Release angle θ₀',min:2,max:15,step:.5,d:8,u:'°',dec:1},
+   {t:'s',k:'m',label:'Light mass m',min:5,max:40,step:1,d:20,u:'kg',dec:0},
+   {t:'s',k:'mult',label:'Heavy mass multiplier',min:1,max:5,step:.5,d:4,u:'× m',dec:1}]},
+  {title:'Club swing',items:[
+   {t:'tog',k:'club',label:'Show club swing'},
+   {t:'s',k:'L2f',label:'Club rope L₂',min:1,max:3,step:.05,d:2,fmt:(v,t)=>[f(v*t.v.L,2),'m  ('+f(v,2)+'×L)']}]},
+  {title:'Release',items:[{t:'btns',list:[{label:'Release together',cls:'pri',fn:t=>t.release()},{label:'Stop',fn:t=>t.stop()}]}]}
+ ],
+ toggles:[{k:'club',label:'Show club swing',d:false},{k:'arcs',label:'Show angle arcs',d:true}],
+ T(){return TAU*Math.sqrt(this.v.L/G);},
+ init(){this.firstTh=null;},
+ reset(){
+  const v=this.v,a=v.th0*D2R;this.sw=[0,1,2].map(()=>({th:a,w:0,n:0,pk:0}));this.t=0;this.rel=true;this.hist=[];
+  if(this.firstTh==null)this.firstTh=v.th0;
+ },
+ release(){if(Math.abs(this.v.th0-this.firstTh)>=3)award('t1p');this.reset();},
+ stop(){this.reset();this.rel=false;},
+ onChange(k){if(k==='th0'||k==='L'||k==='L2f'||k==='club')this.release();},
+ W(){return Math.max(6,4*this.T());},
+ step(dt){
+  if(!this.rel)return;const v=this.v,n=4,h=dt/n,ks=[G/v.L,G/v.L,G/(v.L*v.L2f)];
+  for(let i=0;i<n;i++){this.t+=h;for(let j=0;j<3;j++){if(j===2&&!v.club)continue;const s=this.sw[j],pw=s.w,r=rk4(s.th,s.w,ks[j],h);s.th=r[0];s.w=r[1];
+    if(pw>0&&s.w<=0){s.n++;s.pk=this.t-h+h*pw/(pw-s.w);}}}
+  this.hist.push([this.t,this.sw[0].th/D2R,this.sw[1].th/D2R,this.sw[2].th/D2R]);
+  while(this.hist.length&&this.hist[0][0]<this.t-this.W()*1.6-1)this.hist.shift();
+  if(v.mult>=3&&this.sw[0].n>=2&&this.sw[1].n>=2)award('t1m');
+  if(v.club&&v.L2f>=2&&this.sw[0].n>=1&&this.sw[0].n>this.sw[2].n)award('t1l');
+ },
+ eqs(){
+  const v=this.v,T=this.T(),Tc=TAU*Math.sqrt(v.L*v.L2f/G);
+  return [
+   {f:'T<sub>light</sub> = 2π√(L/g)',v:'= 2π√('+f(v.L,2)+'/9.8) = '+f(T,2)+' s',tip:'Period of the light swing. Only L and g appear in the law.'},
+   {f:'T<sub>heavy</sub> = 2π√(L/g)',v:'= '+f(T,2)+' s  (m does not appear)',tip:'The heavy swing has the same formula: the mass m is not in it.'},
+   {f:'T<sub>light</sub> / T<sub>heavy</sub> = 1.00',v:'→ they stay in step',tip:'Equal periods mean the two swings keep moving together.'},
+   {f:'T<sub>club</sub> = 2π√(L₂/g)',v:'= '+f(Tc,2)+' s',tip:'The club swing hangs on a longer rope L₂, so its period is bigger.'},
+   {f:'T<sub>club</sub> / T<sub>garden</sub> = √(L₂/L)',v:'= √'+f(v.L2f,2)+' = '+f(Math.sqrt(v.L2f),2),tip:'Ratio of the periods = square root of the ratio of the lengths.'}];
+ },
+ cards(){
+  const v=this.v,T=this.T(),Tc=TAU*Math.sqrt(v.L*v.L2f/G),s=this.sw,dp=T>0?(s[0].pk-s[1].pk)/T*360:0;
+  return [{l:'T light',u:'s',v:f(T,2)},{l:'T heavy',u:'s',v:f(T,2)},{l:'T club',u:'s',v:v.club?f(Tc,2):'—'},
+   {l:'Oscillations (light / heavy)',u:'',v:s[0].n+' / '+s[1].n},{l:'Phase difference light–heavy',u:'°',v:f(dp,1)}];
+ },
+ draw(g,w,h){
+  const v=this.v,barY=46;hatch(g,8,barY-14,w-16,16,8);
+  const L2=v.L*v.L2f,Lmax=Math.max(v.L,v.club?L2:0,3),ppm=(h-barY-112)/Lmax;
+  const rl=10+v.m*.2,rh=rl*Math.sqrt(v.mult),rc=16;
+  const xs=v.club?[w*.17,w*.46,w*.8]:[w*.3,w*.7,0];
+  const defs=[
+   {x:xs[0],L:v.L,r:rl,fill:C.card,st:C.orange,lw:5,lab:'light m',sub:v.m+' kg'},
+   {x:xs[1],L:v.L,r:rh,fill:C.blue,st:C.ink,lw:3,lab:'heavy '+(+v.mult)+'m',sub:f(v.m*v.mult,0)+' kg'},
+   {x:xs[2],L:L2,r:rc,fill:C.dense,st:C.ink,lw:3,lab:'Club swing',sub:'L₂ = '+f(L2,2)+' m'}];
+  const th0=v.th0*D2R;
+  defs.forEach((d,i)=>{if(i===2&&!v.club)return;const Lp=Math.max(d.L*ppm,30);line(g,d.x,barY,d.x,barY+Lp+d.r+34,C.blue,2,[8,6]);});
+  defs.forEach((d,i)=>{
+   if(i===2&&!v.club)return;const s=this.sw[i],Lp=Math.max(d.L*ppm,30);
+   swing(g,d.x,barY,s.th,Lp,d.r,d.fill,d.st,d.lw);
+   if(v.arcs)angArc(g,d.x,barY,s.th,Math.min(46,Lp*.5),C.orange,f(Math.abs(s.th)/D2R,0)+'°');
+   tag(g,d.lab,d.x,h-62,{al:'center',font:'800 13px Cairo',bg:i===1?C.blue:C.card,col:i===1?'#fff':C.ink,bd:i===0?C.orange:C.ink,lw:3,sh:true});
+   txt(g,d.sub+'  ·  n = '+s.n,d.x,h-34,{al:'center',size:14});
+  });
+  // IN STEP tag
+  const inStep=Math.abs(this.sw[0].th-this.sw[1].th)<.02*th0+1e-3,cxm=(xs[0]+xs[1])/2;
+  tag(g,inStep?'IN STEP ✓':'OUT OF STEP',cxm,barY+46,{al:'center',font:lal(26),h:40,pad:14,bg:inStep?C.green:C.red,col:'#fff',lw:3,sh:true});
+  hatch(g,0,h-8,w,8,6);
+  if(!this.rel)txt(g,'Stopped — press "Release together"',w/2,h-86,{al:'center',size:14,col:C.muted});
+ },
+ graph(g,w,h){
+  const v=this.v,W=this.W(),x1=Math.max(W,this.t),x0=x1-W,A=Math.max(v.th0*1.2,3),b={x:62,y:14,w:w-82,h:h-62},xr=[x0,x1],yr=[-A,A];
+  drawAxes(g,b,xr,yr,{xl:'t (s)',yl:'θ (°)'});
+  if(v.club)poly(g,b,xr,yr,this.hist,3,'#8a8f9c',3);
+  poly(g,b,xr,yr,this.hist,1,C.orange,6);
+  poly(g,b,xr,yr,this.hist,2,C.blue,3,[9,7]);
+  const it=[{l:'light (orange)',c:C.orange},{l:'heavy (blue, dashed on top)',c:C.blue,d:[8,5]}];if(v.club)it.push({l:'club (grey)',c:'#8a8f9c'});
+  g.save();g.fillStyle=C.card;g.fillRect(b.x+8,b.y+6,200,it.length*22+6);g.restore();legend(g,it,b.x+16,b.y+19);
+ }
+};
+
+/* =====================================================================
+   TAB 2 · Parts & Period
+   ===================================================================== */
+const T2={
+ name:'2 · Parts & Period',title:'Parts & Period — what is a simple pendulum?',cap:'Lesson p. 3–4',
+ groups:[
+  {title:'Pendulum parts',items:[
+   {t:'s',k:'thread',label:'Thread length',min:10,max:200,step:.1,d:98,u:'cm',dec:1},
+   {t:'s',k:'r',label:'Bob radius r',min:.5,max:5,step:.1,d:2,u:'cm',dec:1},
+   {t:'sel',k:'type',label:'Pendulum type',d:'ideal',opts:[['ideal','Ideal: small dense bob + light string'],['ball','Large light ball on thick rope'],['rod','Heavy rod pivoted at one end'],['spring','Spring with a mass']]}]},
+  {title:'Timing',items:[
+   {t:'s',k:'th0',label:'Release angle θ₀',min:2,max:10,step:.5,d:6,u:'°',dec:1},
+   {t:'s',k:'nT',label:'Oscillations to time n',min:1,max:20,step:1,d:10,u:'',dec:0},
+   {t:'btns',list:[{label:'Start timing',cls:'pri',fn:t=>t.reset()},{label:'Stop',fn:t=>{t.timing=false;}}]}]},
+  {title:'Worked examples',items:[{t:'btns',list:[{label:'Q4 · L = 100 cm',fn:t=>t.q4()},{label:'Q5 · T = 2 s',fn:t=>t.q5()},{label:'Q6 · stop at …',fn:t=>t.q6()}]}]}
+ ],
+ toggles:[{k:'labels',label:'Show labels',d:true},{k:'trace',label:'Show path trace',d:false}],
+ Lm(){return(this.v.thread+this.v.r)/100;},
+ Leff(){return this.v.type==='rod'?this.Lm()*2/3:this.Lm();},
+ kk(){return this.v.type==='spring'?Math.pow(TAU/.8,2):G/this.Leff();},
+ T0(){return TAU/Math.sqrt(this.kk());},
+ init(){this.types={ideal:1};this.quiz=null;},
+ reset(){
+  const v=this.v;this.th=-v.th0*D2R;this.w=0;this.tt=0;this.seg=0;this.nAll=0;this.ends=[];this.hist=[];this.trail=[];
+  this.timing=true;this.tw=0;this.tn=0;this.flash=0;this.quiz=null;this.pos=null;
+ },
+ q4(){setV('thread',98);setV('r',2);this.reset();setMsg(['Q4: thread = 98 cm, bob radius r = 2.0 cm','L = thread + r = 98 + 2.0 = 100 cm  (to the CENTRE of the bob)'],'blue');},
+ q5(){const Lcm=G/(PI*PI)*100;setV('type','ideal');setV('r',2);setV('thread',Lcm-2);setV('nT',10);setV('th0',5);this.reset();
+  setMsg(['Q5: 10 oscillations in 20 s  →  T = t/n = 20/10 = 2 s','f = n/t = 10/20 = 0.5 Hz   (pendulum length set to L ≈ '+f(Lcm/100,2)+' m so T = 2 s)'],'blue');},
+ q6(){setV('type','ideal');this.reset();this.timing=false;this.quiz={wait:false,done:false};setMsg(['Q6: the bob runs A → O → B.','Click where ONE complete oscillation ends.'],'blue',90);},
+ onChange(k){
+  if(k==='r')award('t2c');
+  if(k==='type'){this.types[this.v.type]=1;if(Object.keys(this.types).length>=4)award('t2n');}
+  if(k==='labels'||k==='trace'||k==='nT')return;
+  this.reset();
+ },
+ onClick(x,y){
+  const q=this.quiz;if(!q||!q.wait||!this.pos)return;
+  const P=this.pos;let hit=null;[['A',P.A],['O',P.O],['B',P.B]].forEach(a=>{if(Math.hypot(x-a[1].x,y-a[1].y)<34)hit=a[0];});
+  if(!hit)return;
+  if(hit==='A'){q.done=true;q.wait=false;award('t2o');setMsg(['Correct ✓  One complete oscillation ends back at A:','A → O → B → O → A'],'green',20);}
+  else if(hit==='O')setMsg(['Not yet — at O the bob is only passing through the middle.','Keep going: after B it must return to O and then to A.'],'red',12);
+  else setMsg(['Not yet — at B the bob has done only HALF an oscillation.','It must come back to the SAME extreme it started from.'],'red',12);
+ },
+ xcm(){const a0=this.v.th0*D2R;return this.v.type==='spring'?this.th/a0*this.Lm()*100*Math.sin(a0):this.Lm()*100*Math.sin(this.th);},
+ step(dt){
+  const v=this.v;if(this.flash>0)this.flash-=dt;if(this.quiz&&this.quiz.wait)return;
+  const n=4,h=dt/n,k=this.kk();
+  for(let i=0;i<n;i++){
+   this.tt+=h;if(this.timing)this.tw+=h;const pth=this.th,pw=this.w;
+   if(v.type==='spring'){this.w-=k*this.th*h;this.th+=this.w*h;}else{const r=rk4(this.th,this.w,k,h);this.th=r[0];this.w=r[1];}
+   let ev=0;if(pth*this.th<0)ev=1;else if(pw*this.w<0)ev=2;
+   if(ev){
+    this.seg++;
+    if(this.seg===4){this.seg=0;this.nAll++;this.ends.push(this.tt);this.flash=1.4;
+     if(this.timing){this.tn++;if(this.tn>=v.nT){this.timing=false;if(v.nT>=10)award('t2m');}}}
+    if(this.quiz&&!this.quiz.done&&this.seg===2){this.quiz.wait=true;break;}
+   }
+  }
+  this.hist.push([this.tt,this.xcm()]);this.trail.push(this.th);if(this.trail.length>160)this.trail.shift();
+  const x0=this.tt-Math.max(this.T0()*5,6)*1.6-1;while(this.hist.length&&this.hist[0][0]<x0)this.hist.shift();
+ },
+ eqs(){
+  const v=this.v,L=this.Lm()*100,T=this.tn>0?this.tw/this.tn:null;
+  return [
+   {f:'L = thread + r',v:'= '+f(v.thread,1)+' + '+f(v.r,1)+' = '+f(L,1)+' cm',tip:'L runs from the support to the CENTRE of the bob, so add the bob radius to the thread.'},
+   {f:'T = t / n',v:T?'= '+f(this.tw,2)+' / '+this.tn+' = '+f(T,3)+' s':'= t / n  (start timing)',tip:'Period = time of n complete oscillations divided by n.'},
+   {f:'f = 1 / T',v:T?'= '+f(1/T,3)+' Hz':'',tip:'Frequency is the number of oscillations per second.'},
+   {f:'f = n / t',v:T?'= '+this.tn+' / '+f(this.tw,2)+' = '+f(this.tn/this.tw,3)+' Hz':'',tip:'The same frequency, straight from the count and the time.'},
+   {f:'One oscillation: A → O → B → O → A',v:'segment now: '+['A → O','O → B','B → O','O → A'][this.seg]+'  ·  done: '+this.nAll,tip:'One complete oscillation = back to the SAME extreme position it started from.'}];
+ },
+ cards(){
+  const T=this.tn>0?this.tw/this.tn:null;
+  return [{l:'L',u:'cm',v:f(this.Lm()*100,1)},{l:'t (stopwatch)',u:'s',v:f(this.tw,2)},{l:'n',u:'osc.',v:String(this.tn)},{l:'T = t / n',u:'s',v:T?f(T,3):'—'},{l:'f = 1 / T',u:'Hz',v:T?f(1/T,3):'—'}];
+ },
+ draw(g,w,h){
+  const v=this.v,Lm=this.Lm(),type=v.type,px=w*.42,y0=92,ppm=(h-y0-160)/Math.max(Lm,.6),Lpx=Lm*ppm,rpx=Math.max(v.r/100*ppm,5),by0=y0+Lpx;
+  const a0=v.th0*D2R,th=this.th;
+  const bobR=type==='ball'?30:type==='rod'?10:type==='spring'?15:rpx;
+  const posOf=a=>type==='spring'?{x:px,y:by0+a/a0*40}:{x:px+Math.sin(a)*Lpx,y:y0+Math.cos(a)*Lpx};
+  const A=posOf(-a0),B=posOf(a0),O={x:px,y:by0},bob=posOf(th);this.pos={A:A,O:O,B:B};
+  hatch(g,px-70,y0-16,140,16,8);
+  line(g,px,y0,px,by0+bobR+44,C.blue,2,[8,6]);
+  // ghost extremes
+  [A,B].forEach(p=>{if(type!=='spring')line(g,px,y0,p.x,p.y,C.muted,1.5,[5,5]);circ(g,p.x,p.y,bobR,null,C.muted,2,[5,4]);});
+  // path trace
+  if(v.trace)this.trail.forEach(a=>{const p=posOf(a);circ(g,p.x,p.y,2.2,C.orange);});
+  // body
+  if(type==='ideal'){line(g,px,y0,bob.x,bob.y,C.ink,2);bobS(g,bob.x,bob.y,rpx,C.dense);}
+  else if(type==='ball'){line(g,px,y0,bob.x,bob.y,C.ink,10);line(g,px,y0,bob.x,bob.y,C.card,5);bobS(g,bob.x,bob.y,30,C.card);txt(g,'light',bob.x,bob.y,{size:12,al:'center',col:C.muted});}
+  else if(type==='rod'){
+   g.save();g.translate(px+4,y0+4);g.rotate(-th);g.fillStyle=C.shadow;g.fillRect(-8,0,16,Lpx);g.restore();
+   g.save();g.translate(px,y0);g.rotate(-th);g.fillStyle=C.card;g.fillRect(-8,0,16,Lpx);g.strokeStyle=C.ink;g.lineWidth=3;g.strokeRect(-8,0,16,Lpx);
+   g.beginPath();g.moveTo(-8,Lpx*.33);g.lineTo(8,Lpx*.33);g.moveTo(-8,Lpx*.66);g.lineTo(8,Lpx*.66);g.stroke();g.restore();
+  }else{
+   g.save();g.strokeStyle=C.ink;g.lineWidth=3;g.beginPath();g.moveTo(px,y0);const top=bob.y-15,N=10;g.lineTo(px,y0+8);
+   for(let i=0;i<N;i++){const yy=y0+8+(top-y0-16)*(i+.5)/N;g.lineTo(px+(i%2?-13:13),yy);}g.lineTo(px,top);g.stroke();g.restore();
+   circ(g,px+4,bob.y+4,15,C.shadow);g.fillStyle=C.dense;g.fillRect(px-15,bob.y-15,30,30);g.strokeStyle=C.ink;g.lineWidth=3;g.strokeRect(px-15,bob.y-15,30,30);
+  }
+  // A, B tags
+  tag(g,'A',A.x-bobR-14,A.y,{al:'right',pad:6,h:22,font:'800 15px Cairo'});tag(g,'B',B.x+bobR+14,B.y,{h:22,pad:6,font:'800 15px Cairo'});
+  // dimension arrow L
+  const dx=px-62;line(g,px,y0,dx-8,y0,C.blue,1.5,[4,4]);line(g,px,by0,dx-8,by0,C.blue,1.5,[4,4]);
+  const mid=(y0+by0)/2;arrow(g,dx,mid,dx,y0,C.blue,3);arrow(g,dx,mid,dx,by0,C.blue,3);
+  tag(g,'L = '+f(Lm*100,1)+' cm',dx-10,mid,{al:'right',col:'#fff',bg:C.blue,pad:7,font:'800 13px Cairo'});
+  // labels
+  if(v.labels&&w>560){
+   const lead=(tx,ty,ax,ay,s)=>{line(g,tx,ty,ax,ay,C.ink,2);circ(g,ax,ay,3.5,C.ink);tag(g,s,tx,ty,{pad:6,h:21,font:'700 13px Cairo'});};
+   lead(px+78,y0-36,px+48,y0-8,'fixed support');
+   lead(px+54,y0+Lpx*.3,px+(type==='spring'?0:2),y0+Lpx*.3,type==='rod'?'heavy rod (mass spread out)':type==='spring'?'spring':'light, inextensible string');
+   lead(px+86,by0+bobR+44,bob.x+bobR*.7,bob.y+bobR*.7,type==='ideal'?'small dense bob':type==='ball'?'big light ball':type==='rod'?'rod tip':'mass');
+   lead(px+86,by0+bobR+78,px+1,by0+bobR+6,'O (rest / equilibrium position)');
+  }
+  // quiz markers
+  if(this.quiz&&this.quiz.wait){
+   const pul=3+2*Math.sin(performance.now()/160);
+   [A,O,B].forEach(p=>circ(g,p.x,p.y,bobR+8+pul,null,C.orange,3,[6,5]));
+   tag(g,'Q6 · Click where ONE complete oscillation ends  (A, O or B)',w/2,h-120,{al:'center',bg:C.orange,col:'#111',lw:3,sh:true,font:'800 14px Cairo',h:26});
+  }
+  // stopwatch
+  const sw='⏱ t = '+f(this.tw,2)+' s   n = '+this.tn+(this.timing?' / '+v.nT:'');
+  tag(g,sw,14,30,{h:34,pad:10,font:lal(20),bd:this.timing?C.ink:C.green,lw:3,sh:true,col:this.timing?C.ink:C.green});
+  if(!this.timing&&!this.quiz)txt(g,'stopwatch stopped',14,58,{size:12,col:C.muted});
+  // type tag
+  g.save();g.font='700 12px Cairo, sans-serif';const reasons={ball:'The ball is big and the thick rope has weight: the mass is not a small point and L is not clear.',rod:'A rod has its mass spread along its length, not a small bob on a light thread.',spring:'A spring is not a thread: the restoring force comes from the spring, not from the weight.'};
+  const ok=type==='ideal',ty=74;
+  if(ok){g.restore();tag(g,'✓ SIMPLE PENDULUM',14,ty,{bg:C.green,col:'#fff',h:26,lw:3,sh:true,font:'800 14px Cairo'});}
+  else{const ls=wrap(g,reasons[type],200);g.restore();tag(g,'✗ NOT a simple pendulum',14,ty,{bg:C.red,col:'#fff',h:26,lw:3,sh:true,font:'800 14px Cairo'});ls.forEach((l,i)=>txt(g,l,16,ty+26+i*15,{size:12,col:C.red}));}
+  // zoom inset
+  if(w>=640){
+   const ix=w-214,iy=12,iw=202,ih=184;g.fillStyle=C.shadow;g.fillRect(ix+5,iy+5,iw,ih);g.fillStyle=C.card;g.fillRect(ix,iy,iw,ih);g.strokeStyle=C.ink;g.lineWidth=3;g.strokeRect(ix,iy,iw,ih);
+   txt(g,'ZOOM · the bob (not to scale)',ix+8,iy+13,{size:11,col:C.muted});
+   const R=14+v.r*3,tx=ix+45,ty=iy+30,cy=ty+56+R;line(g,tx,ty,tx,ty+56,C.ink,2.5);circ(g,tx,cy,R,C.dense,C.ink,3);
+   line(g,tx-5,cy,tx+5,cy,C.card,2);line(g,tx,cy-5,tx,cy+5,C.card,2);
+   line(g,ix+108,ty,ix+108,cy,C.blue,2);line(g,ix+102,ty,ix+114,ty,C.blue,2);line(g,ix+102,ty+56,ix+114,ty+56,C.blue,2);line(g,ix+102,cy,ix+114,cy,C.blue,2);
+   txt(g,'thread '+f(v.thread,1),ix+118,ty+28,{size:12,col:C.blue});txt(g,'r = '+f(v.r,1),ix+118,ty+56+R/2,{size:12,col:C.blue});
+   txt(g,'L = thread + r',ix+8,iy+ih-30,{size:13});txt(g,'= '+f(v.thread,1)+' + '+f(v.r,1)+' = '+f(Lm*100,1)+' cm',ix+8,iy+ih-12,{size:14,col:C.blue});
+  }
+  // path strip
+  const sx=14,sy=h-104;txt(g,'A → O → B → O → A',sx,sy-10,{size:13,col:C.muted});
+  const nx=[sx+22,sx+122,sx+222],ny=sy+25,lit=i=>i<this.seg,cur=i=>i===this.seg&&!this.quizDone;
+  const arr=(i,x1,x2,yy)=>{const on=lit(i)||cur(i);arrow(g,x1,yy,x2,yy,on?C.orange:C.muted,on?5:3,on?null:[5,4]);};
+  arr(0,nx[0]+16,nx[1]-16,ny-22);arr(1,nx[1]+16,nx[2]-16,ny-22);arr(2,nx[2]-16,nx[1]+16,ny+22);arr(3,nx[1]-16,nx[0]+16,ny+22);
+  ['A','O','B'].forEach((s,i)=>{circ(g,nx[i],ny,13,C.card,C.ink,3);txt(g,s,nx[i],ny+1,{size:14,al:'center'});});
+  // big complete-oscillation counter (ticks only when the bob is back at the SAME extreme)
+  const cnt=this.nAll,pz=this.flash>0?1+.12*Math.sin(this.flash*12):1;
+  g.save();g.translate(w-16,h-20);g.scale(pz,pz);
+  if(cnt>0)txt(g,cnt+' complete oscillation'+(cnt>1?'s':'')+' ✓',0,0,{font:lal(27),al:'right',col:C.green});
+  else txt(g,'release: A → O → B → O → A',0,0,{size:15,al:'right',col:C.muted});
+  g.restore();
+ },
+ graph(g,w,h){
+  const v=this.v,W=Math.max(this.T0()*5,6),x1=Math.max(W,this.tt),x0=x1-W,A=this.Lm()*100*Math.sin(v.th0*D2R)*1.25,b={x:62,y:14,w:w-82,h:h-62},xr=[x0,x1],yr=[-A,A];
+  drawAxes(g,b,xr,yr,{xl:'t (s)',yl:'x (cm)'});
+  let s=0;
+  this.ends.forEach((e,i)=>{if(e>x0&&s<x1){const X0=mapX(b,xr,Math.max(s,x0)),X1=mapX(b,xr,Math.min(e,x1));g.fillStyle=i%2?'rgba(31,79,216,.08)':'rgba(31,79,216,.24)';g.fillRect(X0,b.y,X1-X0,b.h);txt(g,String(i+1),(X0+X1)/2,b.y+15,{font:lal(18),al:'center',col:C.blue});}s=e;});
+  poly(g,b,xr,yr,this.hist,1,C.blue,3.5);
+  if(this.hist.length){const l=this.hist[this.hist.length-1];circ(g,mapX(b,xr,l[0]),mapY(b,yr,l[1]),5,C.orange,C.ink,2);}
+  txt(g,'each complete oscillation is shaded and numbered',b.x+10,b.y+b.h-12,{size:12,col:C.muted});
+ }
+};
+
+/* =====================================================================
+   TAB 3 · Restoring Force
+   ===================================================================== */
+const T3={
+ name:'3 · Restoring Force',title:'Restoring Force — resolving the weight',cap:'Lesson p. 5–6',
+ groups:[
+  {title:'Bob',items:[
+   {t:'s',k:'m',label:'Mass m',min:.05,max:2,step:.05,d:.5,u:'kg',dec:2},
+   {t:'s',k:'th0',label:'Release angle θ₀',min:0,max:60,step:1,d:30,u:'°',dec:0},
+   {t:'s',k:'L',label:'String length L',min:.2,max:2,step:.05,d:1,u:'m',dec:2}]},
+  {title:'Mode',items:[{t:'sel',k:'mode',label:'Swing or hold?',d:'swing',opts:[['swing','Swing (motion)'],['hold','Hold at θ (freeze the bob)']]}]},
+  {title:'Worked example',items:[{t:'btns',list:[{label:'Q9 · 0.20 kg at 30°',cls:'pri',fn:t=>t.q9()}]}]}
+ ],
+ toggles:[{k:'comp',label:'Show components',d:true},{k:'vel',label:'Show velocity arrow',d:true}],
+ T0(){return TAU*Math.sqrt(this.v.L/G);},
+ init(){},
+ reset(){this.th=this.v.th0*D2R;this.w=0;this.tt=0;this.hist=[];this.cross=0;this.holdT=0;},
+ q9(){setV('m',.2);setV('th0',30);setV('mode','hold');this.reset();award('t3q');
+  setMsg(['Q9: m = 0.20 kg, θ = 30°, g = 9.8 m/s²  (held still)','F = m·g·sinθ = 0.20 × 9.8 × sin 30° = 0.20 × 9.8 × 0.5 = 0.98 N'],'blue');},
+ onChange(k){
+  if(k==='comp'||k==='vel')return;
+  if(k==='m'){if(this.v.mode==='hold'&&this.v.th0>=5)award('t3m');return;}
+  this.reset();
+ },
+ st(){
+  const v=this.v,th=this.th,s=Math.sin(th),c=Math.cos(th),Wn=v.m*G,sp=v.L*Math.abs(this.w);
+  return {th:th,s:s,c:c,Wn:Wn,F:-Wn*s,Fc:Wn*c,a:G*s,sp:sp,Tn:Wn*c+v.m*sp*sp/v.L};
+ },
+ step(dt){
+  const v=this.v,a0=v.th0*D2R;
+  if(v.mode==='hold'){this.th=a0;this.w=0;this.tt+=dt;this.holdT+=dt;}
+  else{const n=4,h=dt/n,k=G/v.L;for(let i=0;i<n;i++){const p=this.th,r=rk4(this.th,this.w,k,h);this.th=r[0];this.w=r[1];this.tt+=h;if(p*this.th<0)this.cross++;}}
+  const q=this.st();this.hist.push([this.tt,q.F,q.sp]);
+  const x0=this.tt-this.T0()*4.5-1;while(this.hist.length&&this.hist[0][0]<x0)this.hist.shift();
+  if(v.mode==='hold'&&v.comp&&this.holdT>1.2&&v.th0>=5)award('t3t');
+  if(v.mode==='swing'&&v.th0>=10){
+   if(this.cross>=2)award('t3s');
+   if(S.slow&&Math.abs(this.th)<.03)award('t3z');
+   if(Math.abs(this.th)>.95*a0&&this.tt>.3)award('t3e');
+  }
+ },
+ eqs(){
+  const v=this.v,q=this.st(),d=f(q.th/D2R,0)+'°';
+  return [
+   {f:'W = m·g',v:'= '+f(v.m,2)+' × 9.8 = '+f(q.Wn,2)+' N',tip:'The weight always points straight down.'},
+   {f:'F = −m·g·sinθ  (restoring, along the arc toward O)',force:1,v:'= −'+f(v.m,2)+'×9.8×sin('+d+') = '+f(q.F,2)+' N',tip:'The component of the weight along the path. The minus sign: it always points toward O, opposite to the displacement.'},
+   {f:'m·g·cosθ  (along the string)',v:'= '+f(q.Fc,2)+' N  (only changes the tension)',tip:'This component is along the string, so it cannot move the bob along its path.'},
+   {f:'a = F/m = g·sinθ  (same for any mass)',force:1,v:'|a| = 9.8×sin('+d+') = '+f(Math.abs(q.a),2)+' m/s²',tip:'m cancels: the tangential acceleration does not depend on the mass.'},
+   {f:'T<sub>string</sub> = m·g·cosθ + m·v²/L',v:'= '+f(q.Tn,2)+' N  (⟂ path → no restoring)',tip:'The tension is along the string, perpendicular to the path, so it gives no restoring force.'}];
+ },
+ cards(){const q=this.st();return [{l:'θ',u:'°',v:f(q.th/D2R,1)},{l:'mg sinθ',u:'N',v:f(Math.abs(q.F),3)},{l:'mg cosθ',u:'N',v:f(q.Fc,3)},{l:'tangential a',u:'m/s²',v:f(Math.abs(q.a),2)},{l:'speed v',u:'m/s',v:f(q.sp,2)}];},
+ draw(g,w,h){
+  const v=this.v,th=this.th,px=w*.46,py=64,Lpx=Math.max(90,Math.min(130+(v.L-.2)/1.8*170,h-py-150)),m=v.m,s=Math.sin(th),c=Math.cos(th);
+  const bx=px+s*Lpx,by=py+c*Lpx,br=12+m*8,Wn=m*G,Wpx=55+(m-.05)/1.95*55,sc=Wpx/Wn;
+  const vv=v.L*Math.abs(this.w),Tn=Wn*c+m*vv*vv/v.L,a0=v.th0*D2R,vmax=Math.sqrt(2*G*v.L*(1-Math.cos(a0)));
+  hatch(g,px-80,py-16,160,16,8);
+  line(g,px,py,px,py+Lpx+br+54,C.blue,2,[8,6]);txt(g,'O',px+12,py+Lpx+br+44,{size:15,col:C.blue});
+  if(Math.abs(th)>.003){
+   g.save();[[C.ink,11],[C.orange,7]].forEach(a=>{g.strokeStyle=a[0];g.lineWidth=a[1];g.beginPath();g.arc(px,py,Lpx,Math.PI/2,Math.PI/2-th,th>0);g.stroke();});g.restore();
+   if(Math.abs(th)>.12){const am=Math.PI/2-th/2;tag(g,'s = Lθ = '+f(v.L*Math.abs(th),2)+' m',px+Math.cos(am)*(Lpx+16)+(th>0?14:-14),py+Math.sin(am)*(Lpx+16)+8,{al:th>0?'left':'right',pad:6,h:21,bd:C.orange,lw:3,font:'800 13px Cairo'});}
+  }
+  line(g,px,py,bx,by,C.ink,3);angArc(g,px,py,th,40,C.ink,'θ');
+  bobS(g,bx,by,br,C.dense);
+  const tipx=bx,tipy=by+Wpx;
+  if(v.comp){
+   const cEx=bx+s*Wn*c*sc,cEy=by+c*Wn*c*sc,fEx=bx-Wn*s*c*sc,fEy=by+Wn*s*s*sc;
+   line(g,tipx,tipy,cEx,cEy,C.muted,2,[5,4]);line(g,tipx,tipy,fEx,fEy,C.muted,2,[5,4]);
+   arrow(g,bx,by,cEx,cEy,C.muted,4,[7,5]);
+   arrow(g,bx,by,fEx,fEy,C.orange,8);
+   if(Math.hypot(cEx-bx,cEy-by)>14)tag(g,'mg cosθ = '+f(Wn*c,2)+' N',cEx+10,cEy+8,{pad:6,h:20,bd:C.muted,font:'700 12px Cairo'});
+   if(Math.hypot(fEx-bx,fEy-by)>12){const lf=fEx<bx;tag(g,'mg sinθ = '+f(Math.abs(Wn*s),2)+' N',fEx+(lf?-8:8),fEy+10,{al:lf?'right':'left',pad:6,h:21,bd:C.orange,lw:3,font:'800 12px Cairo'});}
+  }
+  arrow(g,bx,by,tipx,tipy,C.red,5);tag(g,'weight mg = '+f(Wn,2)+' N',tipx+10,tipy+4,{pad:6,h:20,bd:C.red,font:'700 12px Cairo'});
+  const tx=bx-s*Tn*sc,ty=by-c*Tn*sc;arrow(g,bx,by,tx,ty,C.green,5);
+  tag(g,'tension T',tx+(s>=0?-10:10),ty-2,{al:s>=0?'right':'left',pad:6,h:20,bd:C.green,font:'700 12px Cairo'});
+  if(v.vel&&v.mode==='swing'&&Math.abs(this.w)>1e-3){
+   const sg=Math.sign(this.w),len=Math.min(95,vv*40),ex=bx+c*sg*len,ey=by-s*sg*len;arrow(g,bx,by,ex,ey,C.blue,4);
+   if(len>12)tag(g,'v = '+f(vv,2)+' m/s',ex+(sg*c>=0?8:-8),ey-12,{al:sg*c>=0?'left':'right',pad:6,h:20,bd:C.blue,col:C.blue,font:'800 12px Cairo'});
+  }
+  // legend
+  [[C.red,'weight mg'],[C.green,'tension T'],[C.muted,'mg cosθ (along string)'],[C.orange,'mg sinθ = restoring force'],[C.blue,'velocity v']].forEach((it,i)=>{
+   g.fillStyle=it[0];g.fillRect(12,14+i*19,14,12);g.strokeStyle=C.ink;g.lineWidth=2;g.strokeRect(12,14+i*19,14,12);txt(g,it[1],32,20+i*19,{size:12});});
+  // state tag
+  const nearO=Math.abs(th)<.04,vlow=vv<.12*vmax&&a0>.08;let mt=null;
+  if(v.mode==='hold')mt='HELD at θ = '+f(th/D2R,0)+'° · read the forces';else if(nearO)mt='F = 0, v = max';else if(vlow)mt='v = 0, F = max, a = max';
+  if(mt)tag(g,mt,w-14,26,{al:'right',h:30,pad:12,font:lal(19),bd:C.orange,lw:3,sh:true});
+ },
+ graph(g,w,h){
+  const v=this.v,W=this.T0()*3,x1=Math.max(W,this.tt),x0=x1-W,a0=v.th0*D2R;
+  const Fm=Math.max(v.m*G*Math.sin(a0),.02)*1.2,vm=Math.max(Math.sqrt(2*G*v.L*(1-Math.cos(a0))),.05)*1.15;
+  const b={x:62,y:14,w:w-130,h:h-62},xr=[x0,x1],yF=[-Fm,Fm],yV=[0,vm];
+  drawAxes(g,b,xr,yF,{xl:'t (s)',yl:'F (N)',ylc:C.orange,right:{yr:yV,label:'v (m/s)'}});
+  poly(g,b,xr,yF,this.hist,1,C.orange,4);poly(g,b,xr,yV,this.hist,2,C.blue,3);
+  g.save();g.fillStyle=C.card;g.fillRect(b.x+8,b.y+6,260,50);g.restore();
+  legend(g,[{l:'restoring force F (left axis)',c:C.orange},{l:'speed v (right axis)',c:C.blue}],b.x+16,b.y+19);
+ }
+};
+
+/* =====================================================================
+   TAB 4 · Small Angles → SHM
+   ===================================================================== */
+function periodRatio(a){let x=1,y=Math.cos(a/2);for(let i=0;i<24;i++){const t=(x+y)/2;y=Math.sqrt(x*y);x=t;}return 1/x;} // exact T/T0 via AGM
+const LESSON_ROWS={5:'0.1 %',10:'0.5 %',20:'2.0 %',45:'10.0 %',60:'17.3 %'};
+const T4={
+ name:'4 · Small Angles → SHM',title:'Small Angles → SHM  (sinθ ≈ θ)',cap:'Lesson p. 6–9',
+ groups:[
+  {title:'Angle',items:[
+   {t:'s',k:'th0',label:'Release angle θ₀',min:1,max:80,step:.05,d:30,fmt:(vv,t)=>t.v.unit==='deg'?[f(vv,1),'°']:[f(vv*D2R,3),'rad']},
+   {t:'btns',list:[{label:'Units: ° ⇄ rad',fn:t=>{t.v.unit=t.v.unit==='deg'?'rad':'deg';refreshVals();}},{label:'Degrees trap',fn:t=>t.trap()}]}]},
+  {title:'Pendulum',items:[
+   {t:'s',k:'L',label:'Length L',min:.2,max:2,step:.05,d:1,u:'m',dec:2},
+   {t:'s',k:'m',label:'Mass m',min:.1,max:2,step:.05,d:.5,u:'kg',dec:2}]},
+  {title:'Worked examples',items:[{t:'btns',list:[
+   {label:'Q13 · k = mg/L',fn:t=>t.q13()},{label:'Q14 · s = Lθ',fn:t=>t.q14()},{label:'Q15 · from 60°',fn:t=>t.q15()},{label:'Q12 · 8° vs 55°',fn:t=>t.q12()}]}]}
+ ],
+ toggles:[{k:'ghost',label:'Show SHM ghost',d:true},{k:'ruler',label:'Show radian ruler',d:true}],
+ init(){this.v.unit='deg';this.vis={};this.lastKey='';},
+ reset(){const a=this.v.th0*D2R;this.th=a;this.w=0;this.ph=0;this.tt=0;this.markVis();},
+ markVis(){[5,10,20,45,60].forEach(a=>{if(Math.abs(this.v.th0-a)<=.6)this.vis[a]=1;});},
+ q13(){setV('m',.5);setV('L',1);setV('th0',5);this.reset();award('t4k');setMsg(['Q13: m = 0.50 kg, L = 1.0 m','k = mg/L = 0.50 × 9.8 / 1.0 = 4.9 N/m  (the pendulum acts like a spring)'],'blue');},
+ q14(){setV('L',1.2);setV('th0',.05/D2R);this.reset();award('t4s');setMsg(['Q14: L = 1.2 m, θ = 0.05 rad','s = L·θ = 1.2 × 0.05 = 0.06 m'],'blue');},
+ q15(){setV('th0',60);this.reset();setMsg(['Q15: "A pendulum released from 60° moves in SHM" → FALSE','sinθ differs from θ by 17.3 % → periodic, but NOT SHM'],'red');},
+ q12(){const a=this.v.th0===8?55:8;setV('th0',a);this.reset();
+  const d=x=>{const r=x*D2R;return (r-Math.sin(r))/r*100;};
+  setMsg(['Q12: 8° → difference '+f(d(8),2)+' % → SHM ✓','55° → difference '+f(d(55),1)+' % → NOT SHM ✗   (click again to switch)'],'blue');},
+ trap(){const d=this.v.th0,r=d*D2R;award('t4r');
+  setMsg(['θ = '+f(d,1)+'°  ·  in DEGREES: θ − sinθ = '+f(d,1)+' − ('+f(Math.sin(d),3)+') = '+f(d-Math.sin(d),2)+'   ✗ nonsense','in RADIANS: '+f(r,4)+' − '+f(Math.sin(r),4)+' = '+f(r-Math.sin(r),4)+'   ✓ tiny','sinθ ≈ θ works only with θ in RADIANS'],'red');},
+ onChange(k){if(k==='ghost'||k==='ruler'||k==='m')return;this.reset();},
+ step(dt){
+  const v=this.v,n=4,h=dt/n,k=G/v.L,om=Math.sqrt(k);
+  for(let i=0;i<n;i++){const r=rk4(this.th,this.w,k,h);this.th=r[0];this.w=r[1];this.ph+=om*h;}
+  this.tt+=dt;this.markVis();
+  if(v.th0<=10&&this.tt>1.5)award('t4a');
+  if(v.th0>=45&&this.tt>4)award('t4b');
+  if(Math.abs(v.th0-57.2958)<1.5)award('t4o');
+ },
+ vals(){const v=this.v,th=v.th0*D2R,sn=Math.sin(th);return {th:th,sn:sn,df:(th-sn)/th*100};},
+ eqs(){
+  const v=this.v,q=this.vals(),F=-v.m*G*q.sn,F2=-v.m*G*q.th,ok=v.th0<=10.0001;
+  return [
+   {f:'θ(rad) = θ(°) × π/180  and  s = L·θ',v:'= '+f(v.th0,1)+'° × π/180 = '+f(q.th,3)+' rad;  s = '+f(v.L,2)+' × '+f(q.th,3)+' = '+f(v.L*q.th,3)+' m',tip:'Convert degrees to radians first; then the arc length is simply L times the angle.'},
+   {f:'sinθ vs θ → difference % = (θ − sinθ)/θ × 100',v:'sinθ = '+f(q.sn,4)+' vs θ = '+f(q.th,4)+' → '+f(q.df,2)+' %',tip:'How far sinθ is from θ. Under about 0.5 % (θ < 10°) they are practically equal.'},
+   {f:'F = −mg·sinθ ≈ −mg·θ = −(mg/L)·s',v:'F = '+f(F,3)+' N  ≈  '+f(F2,3)+' N',tip:'With sinθ ≈ θ and θ = s/L the force becomes proportional to −s.'},
+   {f:'k = mg/L  (effective force constant)',force:1,v:'= '+f(v.m,2)+' × 9.8 / '+f(v.L,2)+' = '+f(v.m*G/v.L,2)+' N/m',tip:'Like a spring constant: F = −k·s with k = mg/L.'},
+   {f:'F ∝ −s  ⇒  SHM  (only when the difference is small)',v:ok?'✓ difference '+f(q.df,2)+' % → SHM':'✗ difference '+f(q.df,1)+' % → NOT SHM',tip:'Force proportional to minus the displacement means simple harmonic motion, valid only for small angles.'}];
+ },
+ cards(){const v=this.v,q=this.vals();return [{l:'θ',u:'rad',v:f(q.th,3)},{l:'sinθ',u:'',v:f(q.sn,4)},{l:'difference',u:'%',v:f(q.df,2)},{l:'s = L·θ',u:'m',v:f(v.L*q.th,3)},{l:'k = mg/L',u:'N/m',v:f(v.m*G/v.L,2)}];},
+ draw(g,w,h){
+  const v=this.v,hw=w/2,py=100,a0=v.th0*D2R,Ls=(v.L-.2)/1.8;
+  const LL=Math.max(90,Math.min(h-250,hw*.5,110+Ls*100)),LR=Math.max(90,Math.min(h-250,hw*.47,100+Ls*100));
+  line(g,hw,0,hw,h,C.ink,3);
+  txt(g,'ARC  s = L·θ',12,16,{size:15,col:C.blue});txt(g,'REAL vs SHM MODEL',hw+12,16,{size:15,col:C.blue});
+  /* LEFT: arc and radian ruler */
+  const xl=hw*.56;hatch(g,xl-50,py-16,100,16,8);line(g,xl,py,xl,py+LL+60,C.blue,2,[8,6]);
+  const bx=xl-Math.sin(a0)*LL,by=py+Math.cos(a0)*LL;
+  if(v.ruler){
+   const rr=LL+17;
+   for(let i=0;i<4;i++){g.save();g.lineCap='butt';[[C.ink,16],[i%2?C.card:C.blue,10]].forEach(a=>{g.beginPath();g.arc(xl,py,rr,Math.PI/2+i*.25,Math.PI/2+(i+1)*.25);g.strokeStyle=a[0];g.lineWidth=a[1];g.stroke();});g.restore();}
+   const ea=Math.PI/2+1;txt(g,'1 rad',xl+Math.cos(ea)*(rr+28),py+Math.sin(ea)*(rr+28),{size:13,al:'center',col:C.blue});
+   const ry=py+LL+44;for(let i=0;i<4;i++){g.fillStyle=i%2?C.card:C.blue;g.fillRect(14+i*LL/4,ry,LL/4,14);g.strokeStyle=C.ink;g.lineWidth=2;g.strokeRect(14+i*LL/4,ry,LL/4,14);}
+   txt(g,'ruler = L',14+LL+8,ry+8,{size:13});
+  }
+  g.save();[[C.ink,12],[C.orange,8]].forEach(a=>{g.strokeStyle=a[0];g.lineWidth=a[1];g.beginPath();g.arc(xl,py,LL,Math.PI/2,Math.PI/2+a0);g.stroke();});
+  g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.arc(xl,py,34,Math.PI/2,Math.PI/2+a0);g.stroke();g.restore();
+  txt(g,'θ',xl+Math.cos(Math.PI/2+a0/2)*50,py+Math.sin(Math.PI/2+a0/2)*50,{size:14,al:'center'});
+  line(g,xl,py,bx,by,C.ink,3);bobS(g,bx,by,15,C.dense);
+  tag(g,'s = L·θ = '+f(v.L,2)+' × '+f(a0,3)+' = '+f(v.L*a0,3)+' m',14,py+LL+(v.ruler?78:48),{h:24,bd:C.orange,lw:3,font:'800 13px Cairo'});
+  if(v.ruler&&Math.abs(v.th0-57.2958)<1.5)tag(g,'arc = L → θ = 1 rad = 57.3°',hw/2,py+LL+110,{al:'center',h:28,bg:C.orange,col:'#111',lw:3,sh:true,font:'800 14px Cairo'});
+  /* RIGHT: real vs SHM */
+  const xr=hw+hw*.5,gh=a0*Math.cos(this.ph),P=a=>({x:xr+Math.sin(a)*LR,y:py+Math.cos(a)*LR});
+  hatch(g,xr-50,py-16,100,16,8);line(g,xr,py,xr,py+LR+50,C.blue,2,[8,6]);
+  if(v.ghost){const q=P(gh);line(g,xr,py,q.x,q.y,C.muted,2,[6,5]);circ(g,q.x,q.y,16,null,C.ink,3,[6,4]);}
+  const r=P(this.th);line(g,xr,py,r.x,r.y,C.ink,3);circ(g,r.x+4,r.y+4,15,C.ink);circ(g,r.x,r.y,15,C.blue,C.ink,3);
+  tag(g,'real pendulum (exact sinθ)',xr,py+LR+44,{al:'center',h:22,bg:C.blue,col:'#fff',font:'800 12px Cairo'});
+  if(v.ghost)tag(g,'SHM model θ₀·cos ωt (dashed)',xr,py+LR+72,{al:'center',h:22,font:'800 12px Cairo'});
+  const ok=v.th0<=10.0001;
+  tag(g,ok?'≈ SHM ✓':'Periodic but NOT SHM',hw+12,48,{bg:ok?C.green:C.red,col:'#fff',h:28,pad:11,font:lal(19),lw:3,sh:true});
+  txt(g,'T(real) / T(SHM) = '+f(periodRatio(a0),3),hw+12,78,{size:13,col:C.muted});
+ },
+ graph(g,w,h){
+  const v=this.v,th=v.th0*D2R,xm=Math.max(1,th*1.08),b={x:62,y:14,w:w-82,h:h-62},xr=[0,xm],yr=[0,xm];
+  drawAxes(g,b,xr,yr,{xl:'θ (rad)',yl:'y'});
+  const zx=mapX(b,xr,.1745);g.fillStyle='rgba(15,157,88,.22)';g.fillRect(b.x,b.y,zx-b.x,b.h);
+  txt(g,'θ < 10° · sinθ ≈ θ',zx+8,b.y+14,{size:13,col:C.green});
+  const pts=[];for(let i=0;i<=120;i++){const x=xm*i/120;pts.push([x,x,Math.sin(x)]);}
+  poly(g,b,xr,yr,pts,1,C.blue,3.5);poly(g,b,xr,yr,pts,2,C.orange,3.5);
+  const X=mapX(b,xr,th),Y1=mapY(b,yr,th),Y2=mapY(b,yr,Math.sin(th));
+  line(g,X,Y1,X,Y2,C.red,3);circ(g,X,Y1,6,C.blue,C.ink,2);circ(g,X,Y2,6,C.orange,C.ink,2);
+  const q=this.vals();tag(g,'gap = '+f(q.df,2)+' %',Math.min(X+12,b.x+b.w-110),(Y1+Y2)/2+22,{h:20,pad:6,bd:C.red,font:'800 12px Cairo'});
+  g.save();g.fillStyle=C.card;g.fillRect(b.x+b.w-200,b.y+b.h-58,192,50);g.restore();
+  legend(g,[{l:'y = θ  (straight line)',c:C.blue},{l:'y = sinθ  (curve)',c:C.orange}],b.x+b.w-190,b.y+b.h-44);
+ },
+ extraHTML(){return '<table class="tbl"><thead><tr><th>θ</th><th>θ (rad)</th><th>sinθ</th><th>(θ − sinθ)/θ</th></tr></thead><tbody id="tbody"></tbody></table><div class="muted small" style="margin-top:6px">Visit each angle (±0.5°) with the slider to fill in the lesson table.</div>';},
+ extraUpd(){
+  const key=Object.keys(this.vis).join(',');if(key===this.lastKey&&$('#tbody').children.length)return;this.lastKey=key;
+  $('#tbody').innerHTML=[5,10,20,45,60].map(a=>{const r=a*D2R,ok=this.vis[a];return '<tr class="'+(ok?'ok':'')+'"><td>'+a+'°</td><td>'+(ok?f(r,4):'?')+'</td><td>'+(ok?f(Math.sin(r),4):'?')+'</td><td>'+(ok?LESSON_ROWS[a]:'?')+'</td></tr>';}).join('');
+ }
+};
+
+/* =====================================================================
+   TAB 5 · Period Law
+   ===================================================================== */
+const T5={
+ name:'5 · Period Law T = 2π√(L/g)',title:'Period Law  T = 2π√(L/g)',cap:'Lesson p. 9–11',
+ groups:[
+  {title:'Pendulum',items:[
+   {t:'s',k:'L',label:'Length L',min:.1,max:3,step:.05,d:.75,u:'m',dec:2},
+   {t:'s',k:'m',label:'Mass m',min:.05,max:5,step:.05,d:1,u:'kg',dec:2},
+   {t:'s',k:'th0',label:'Release angle θ₀',min:1,max:15,step:.5,d:8,u:'°',dec:1},
+   {t:'s',k:'g',label:'Gravity g',min:1.6,max:25,step:.1,d:9.8,u:'m/s²',dec:1},
+   {t:'btns',list:[{label:'Earth',fn:t=>t.setG(9.8)},{label:'Moon',fn:t=>t.setG(1.6)},{label:'Mars',fn:t=>t.setG(3.7)},{label:'Jupiter 24.8',fn:t=>t.setG(24.8)}]}]},
+  {title:'Compare',items:[{t:'sel',k:'cmp',label:'What do I change?',d:'len',opts:[['len','Length'],['mass','Mass'],['amp','Amplitude'],['mat','Material'],['grav','Gravity']]}]},
+  {title:'Worked examples (π = 3.14, g = 9.8)',items:[{t:'btns',list:[
+   {label:'Example 1 · 1.8 m',fn:t=>t.ex(1.8,['Example 1: L = 1.8 m, g = 9.8 m/s², π = 3.14','T = 2π√(L/g) = 2 × 3.14 × √(1.8/9.8) = 2 × 3.14 × (3/7)','T ≈ 2.7 s'])},
+   {label:'Q17 · 0.36 m',fn:t=>t.ex(.36,['Q17: L = 0.36 m','T = 2 × 3.14 × √(0.36/9.8) = 2 × 3.14 × 0.19','T ≈ 1.2 s'])},
+   {label:'Q18 · 2.45 m',fn:t=>t.ex(2.45,['Q18: L = 2.45 m','T = 2 × 3.14 × √(2.45/9.8) = 2 × 3.14 × √0.25 = 2 × 3.14 × 0.5','T = 3.14 s'])},
+   {label:'Q20 · 4° vs 8°',fn:t=>t.q20()},{label:'Q21 · unit check',fn:t=>t.q21()}]}]},
+  {title:'Derivation',items:[{t:'btns',list:[{label:'Derive',cls:'pri',fn:t=>t.derive()}]}]}
+ ],
+ toggles:[{k:'t2',label:'Show T² vs L',d:false},{k:'deriv',label:'Show derivation steps',d:false}],
+ init(){this.Ls=[.75];this.d=0;},
+ setup(){
+  const v=this.v,base={L:v.L,m:v.m,g:v.g,a:v.th0,r:13,col:'dense',lab:''},mk=o=>Object.assign({},base,o);let a;
+  switch(v.cmp){
+   case 'len':a=[.25,1,2.25].map(k=>mk({L:v.L*k,lab:'L = '+f(v.L*k,2)+' m'}));break;
+   case 'mass':a=[[1,'lo'],[2,'bl'],[5,'dk']].map(k=>mk({m:v.m*k[0],r:11+4*Math.sqrt(k[0]),col:k[1],lab:'m = '+f(v.m*k[0],2)+' kg'}));break;
+   case 'amp':a=[4,8,15].map(k=>mk({a:k,lab:'θ₀ = '+k+'°'}));break;
+   case 'mat':a=[['steel','steel'],['brass','brass'],['lead','lead']].map(k=>mk({col:k[0],lab:k[1]}));break;
+   default:a=[['Earth',9.8],['Moon',1.6],['Mars',3.7]].map(k=>mk({g:k[1],lab:k[0]+'  g = '+k[1]}));
+  }
+  this.ps=a.map(p=>{p.th=p.a*D2R;p.w=0;p.n=0;p.tN=0;return p;});
+ },
+ reset(){this.setup();this.t=0;},
+ setG(g){setV('g',g);if(g<1.7)award('t5w');this.reset();},
+ commitL(){const L=this.v.L;if(this.Ls.some(x=>Math.abs(L-4*x)<.03*L))award('t5f');this.Ls.push(L);},
+ ex(L,lines){setV('g',9.8);setV('L',L);setV('cmp','mass');this.commitL();this.reset();setMsg(lines,'blue');},
+ q20(){setV('g',9.8);setV('cmp','amp');this.reset();const T0=TAU*Math.sqrt(this.v.L/9.8);award('t5i');
+  setMsg(['Q20: same pendulum released from 4° and 8°','T(4°) = '+f(T0*periodRatio(4*D2R),3)+' s   T(8°) = '+f(T0*periodRatio(8*D2R),3)+' s  → almost the same'],'blue');},
+ q21(){award('t5u');setMsg(['Q21: unit check of √(L/g)','L/g = m ÷ (m/s²) = s²   →   √(L/g) = s','So T = 2π√(L/g) is in seconds ✓'],'blue');},
+ derive(){this.d=this.d>=4?0:this.d+1;this.v.deriv=this.d>0;syncToggles();},
+ onChange(k){
+  const v=this.v;
+  if(k==='t2'){if(v.t2)award('t5s');return;}
+  if(k==='deriv'){this.d=v.deriv?4:0;return;}
+  if(k==='cmp'&&v.cmp==='grav')award('t5w');
+  this.reset();
+ },
+ onCommit(k){if(k==='L')this.commitL();},
+ Tf(){return TAU*Math.sqrt(this.v.L/this.v.g);},
+ step(dt){
+  const n=4,h=dt/n;
+  for(let i=0;i<n;i++){this.t+=h;this.ps.forEach(p=>{const pw=p.w,r=rk4(p.th,p.w,p.g/p.L,h);p.th=r[0];p.w=r[1];if(pw>0&&p.w<=0){p.n++;p.tN=this.t-h+h*pw/(pw-p.w);}});}
+  const c=this.v.cmp;if(this.t>=4){if(c==='mass')award('t5m');else if(c==='amp')award('t5i');else if(c==='mat')award('t5t');}
+ },
+ eqs(){
+  const v=this.v,T=this.Tf(),k=v.m*v.g/v.L;
+  return [
+   {f:'k = mg/L',v:'= '+f(v.m,2)+' × '+f(v.g,1)+' / '+f(v.L,2)+' = '+f(k,2)+' N/m',tip:'For small angles the pendulum behaves like a spring with this force constant.'},
+   {f:'T = 2π√(m/k) = 2π√(mL/mg) = 2π√(L/g)',v:'= 2π√('+f(v.L,2)+'/'+f(v.g,1)+') = '+f(T,2)+' s',tip:'The spring period with k = mg/L: the mass m cancels.'},
+   {f:'ω = √(g/L)  (plays the role of √(k/m))',v:'= '+f(Math.sqrt(v.g/v.L),2)+' rad/s',tip:'Angular frequency of the pendulum, the counterpart of the spring’s √(k/m).'},
+   {f:'f = 1/T',v:'= '+f(1/T,3)+' Hz',tip:'Frequency: oscillations per second.'},
+   {f:'Unit check: L/g → m ÷ m/s² = s² → √(L/g) in seconds',v:'√('+f(v.L,2)+' m ÷ '+f(v.g,1)+' m/s²) = '+f(Math.sqrt(v.L/v.g),3)+' s',tip:'A period must be a time, and √(L/g) really has the unit of seconds.'}];
+ },
+ cards(){const v=this.v,T=this.Tf();return [{l:'L',u:'m',v:f(v.L,2)},{l:'g',u:'m/s²',v:f(v.g,1)},{l:'T = 2π√(L/g)',u:'s',v:f(T,3)},{l:'f = 1/T',u:'Hz',v:f(1/T,3)},{l:'ω = √(g/L)',u:'rad/s',v:f(Math.sqrt(v.g/v.L),2)}];},
+ draw(g,w,h){
+  const v=this.v,d=this.d,bot=d>0?176:44,py=104,slotW=w/3,ps=this.ps;
+  const cm={dense:C.dense,lo:'#ffc999',bl:C.blue,dk:C.dark?'#7b8296':'#1d2230',steel:'#aeb6c4',brass:'#f0c14b',lead:'#464c59'};
+  if(v.cmp==='grav'){
+   const tints=['rgba(31,79,216,.10)','rgba(120,125,140,.24)','rgba(255,122,26,.16)'];
+   ps.forEach((p,i)=>{g.fillStyle=tints[i];g.fillRect(i*slotW,py-16,slotW,h-py+16);});[1,2].forEach(i=>line(g,i*slotW,py,i*slotW,h,C.ink,1.5,[4,4]));
+  }
+  const Lmax=Math.max.apply(null,ps.map(p=>p.L).concat([.6])),ppm=Math.max(40,h-py-bot-56)/Lmax;
+  hatch(g,8,py-16,w-16,16,8);
+  const Tms=ps.map(p=>p.n>0?p.tN/p.n:null);
+  const same=ps.map((p,i)=>Tms[i]!=null&&Tms.some((t,j)=>j!==i&&t!=null&&Math.abs(t-Tms[i])/Tms[i]<.01));
+  ps.forEach((p,i)=>{
+   const x=slotW*(i+.5),Lp=Math.max(p.L*ppm,24),bw=Math.min(slotW-14,176),b0=x-bw/2;
+   g.fillStyle=C.shadow;g.fillRect(b0+4,14,bw,70);g.fillStyle=C.card;g.fillRect(b0,10,bw,70);g.strokeStyle=C.ink;g.lineWidth=3;g.strokeRect(b0,10,bw,70);
+   txt(g,Tms[i]!=null?'T = '+f(Tms[i],3)+' s':'T = …',x,30,{font:lal(24),al:'center',col:C.blue});
+   txt(g,'stopwatch t = '+f(this.t,2)+' s · n = '+p.n,x,51,{size:12,al:'center',col:C.muted});
+   if(same[i])tag(g,'same T ✓',x,67,{al:'center',h:16,pad:6,bg:C.green,col:'#fff',font:'800 11px Cairo'});
+   line(g,x,py,x,py+Lp+p.r+30,C.blue,2,[8,6]);
+   const bx=x+Math.sin(p.th)*Lp,by=py+Math.cos(p.th)*Lp;
+   line(g,x,py,bx,by,C.ink,3);bobS(g,bx,by,p.r,cm[p.col]||C.card);
+   tag(g,p.lab,x,py+Lp+p.r+46,{al:'center',h:22,font:'800 13px Cairo'});
+  });
+  if(d>0){
+   const x0=14,y0=h-166,bw=w-28,bh=156;g.fillStyle=C.shadow;g.fillRect(x0+5,y0+5,bw,bh);g.fillStyle=C.card;g.fillRect(x0,y0,bw,bh);g.strokeStyle=C.ink;g.lineWidth=3;g.strokeRect(x0,y0,bw,bh);
+   tag(g,'DERIVATION · spring ⇒ pendulum',x0+10,y0+16,{h:22,bg:C.ink,col:C.card,font:'800 12px Cairo'});
+   const segs=(arr,x,y)=>{g.save();g.font='800 20px Cairo, sans-serif';g.textBaseline='middle';g.textAlign='left';
+    arr.forEach(sg=>{const wd=g.measureText(sg.s).width,hit=sg.m&&d>=4;g.fillStyle=hit?C.orange:(sg.col||C.ink);g.fillText(sg.s,x,y);
+     if(hit){g.strokeStyle=C.orange;g.lineWidth=3;g.beginPath();g.moveTo(x-2,y+11);g.lineTo(x+wd+2,y-11);g.stroke();}x+=wd;});g.restore();};
+   const L=[[{s:'①  T = 2π √( m / k )     (mass on a spring)'}],[{s:'②  k = mg / L     (small angles)'}],
+    [{s:'③  T = 2π √( '},{s:'m',m:1},{s:'L / '},{s:'m',m:1},{s:'g )'}],[{s:'④  the m cancels   →   T = 2π √( L / g )',col:C.green}]];
+   for(let i=0;i<Math.min(d,4);i++)segs(L[i],x0+16,y0+46+i*28);
+  }
+ },
+ graph(g,w,h){
+  const v=this.v,Lx=3.2,b={x:62,y:14,w:w-82,h:h-62},c=4*PI*PI/v.g,t2=v.t2,xr=[0,Lx],yr=[0,(t2?c*Lx:TAU*Math.sqrt(Lx/v.g))*1.05];
+  drawAxes(g,b,xr,yr,{xl:'L (m)',yl:t2?'T² (s²)':'T (s)'});
+  const pts=[];for(let i=0;i<=90;i++){const L=Lx*i/90,T=TAU*Math.sqrt(L/v.g);pts.push([L,T,T*T]);}
+  poly(g,b,xr,yr,pts,t2?2:1,C.blue,4);
+  if(v.cmp==='len')this.ps.forEach(p=>{const T=TAU*Math.sqrt(p.L/p.g);circ(g,mapX(b,xr,p.L),mapY(b,yr,t2?T*T:T),5,C.card,C.blue,3);});
+  const T=this.Tf(),X=mapX(b,xr,v.L),Y=mapY(b,yr,t2?T*T:T);
+  line(g,X,Y,X,b.y+b.h,C.orange,2,[6,5]);line(g,b.x,Y,X,Y,C.orange,2,[6,5]);circ(g,X,Y,7,C.orange,C.ink,3);
+  tag(g,'L = '+f(v.L,2)+' m → '+(t2?'T² = '+f(T*T,2)+' s²':'T = '+f(T,2)+' s'),Math.min(X+12,b.x+b.w-190),Math.max(Y-18,b.y+14),{h:22,pad:7,bd:C.orange,lw:3,font:'800 12px Cairo'});
+  tag(g,t2?'T² vs L: straight line through the origin · slope 4π²/g = '+f(c,2)+' s²/m':'T vs L: curve, T ∝ √L',b.x+10,b.y+b.h-18,{h:22,pad:7,font:'800 12px Cairo'});
+ },
+ extraHTML(){return '<button class="btn" id="t2b">Graph: T vs L ⇄ T² vs L</button>';},
+ extraInit(){$('#t2b').onclick=()=>toggle('t2');}
+};
+
+/* =====================================================================
+   UI FRAMEWORK
+   ===================================================================== */
+const TABS=[T1,T2,T3,T4,T5];
+const TB=()=>TABS[S.tab];
+function setV(k,val){const tb=TB();tb.v[k]=val;const e=tb.els&&tb.els[k];if(e&&e.inp)e.inp.value=val;refreshVals();}
+function refreshVals(){
+  const tb=TB();if(!tb.els)return;
+  Object.keys(tb.els).forEach(k=>{const e=tb.els[k];if(!e.val)return;const it=e.it,vv=tb.v[k];let a,u;
+    if(it.fmt){const r=it.fmt(vv,tb);a=r[0];u=r[1];}else{a=f(vv,it.dec);u=it.u;}
+    e.val.innerHTML='<b>'+a+'</b><i>'+u+'</i>';});
+}
+function syncToggles(){const tb=TB();document.querySelectorAll('.tgl').forEach(b=>b.classList.toggle('on',!!tb.v[b.dataset.k]));}
+function toggle(k){const tb=TB();tb.v[k]=!tb.v[k];syncToggles();tb.onChange&&tb.onChange(k);}
+function mkBtn(b,tb){const e=el('button','btn'+(b.cls?' '+b.cls:''),b.label);e.onclick=()=>b.fn(tb);return e;}
+
+function buildControls(tb){
+  const box=$('#ctrls');box.innerHTML='';tb.els={};
+  tb.groups.forEach(gr=>{
+    const gd=el('div','grp');if(gr.title)gd.append(el('div','gt',gr.title));
+    gr.items.forEach(it=>{
+      if(it.t==='s'){
+        const row=el('div','srow'),top=el('div','stop');top.append(el('span','sl',it.label));const val=el('span','sv');top.append(val);
+        const inp=el('input');inp.type='range';inp.min=it.min;inp.max=it.max;inp.step=it.step;inp.value=tb.v[it.k];
+        inp.addEventListener('input',()=>{tb.v[it.k]=parseFloat(inp.value);refreshVals();tb.onChange&&tb.onChange(it.k);});
+        inp.addEventListener('change',()=>{tb.onCommit&&tb.onCommit(it.k);});
+        row.append(top,inp);gd.append(row);tb.els[it.k]={inp:inp,val:val,it:it};
+      }else if(it.t==='sel'){
+        const row=el('div','srow');row.append(el('div','stop','<span class="sl">'+it.label+'</span>'));
+        const sel=el('select');it.opts.forEach(o=>{const op=el('option',null,o[1]);op.value=o[0];sel.append(op);});sel.value=tb.v[it.k];
+        sel.addEventListener('change',()=>{tb.v[it.k]=sel.value;tb.onChange&&tb.onChange(it.k);});
+        row.append(sel);gd.append(row);tb.els[it.k]={inp:sel,it:it};
+      }else if(it.t==='btns'){
+        const r=el('div','brow');it.list.forEach(b=>r.append(mkBtn(b,tb)));gd.append(r);
+      }else if(it.t==='tog'){
+        const r=el('div','brow'),b=el('button','btn tgl',it.label);b.dataset.k=it.k;b.onclick=()=>toggle(it.k);r.append(b);gd.append(r);
+      }
+    });
+    box.append(gd);
+  });
+}
+function buildBar(tb){const box=$('#tgls');box.innerHTML='';tb.toggles.forEach(t=>{const b=el('button','btn tgl',t.label);b.dataset.k=t.k;b.onclick=()=>toggle(t.k);box.append(b);});}
+function buildEqs(tb){
+  const box=$('#eqs');box.innerHTML='';
+  tb.eqs().forEach((q,i)=>{const r=el('div','eq'+(q.force?' force':''));r.innerHTML='<div class="ef">'+q.f+'</div><div class="lv" id="ev'+i+'"></div><span class="ii" tabindex="0" data-tip="'+q.tip.replace(/"/g,'')+'">ⓘ</span>';box.append(r);});
+}
+function buildCards(tb){
+  const box=$('#cards');box.innerHTML='';
+  tb.cards().forEach((x,i)=>box.append(el('div','card','<div class="cl">'+x.l+'</div><div class="cv"><b id="cv'+i+'">—</b><i>'+x.u+'</i></div>')));
+}
+function updPanels(){
+  const tb=TB();
+  tb.eqs().forEach((e,i)=>{const n=$('#ev'+i);if(n&&n.textContent!==e.v)n.textContent=e.v;});
+  tb.cards().forEach((x,i)=>{const n=$('#cv'+i);if(n&&n.textContent!==x.v)n.textContent=x.v;});
+  tb.extraUpd&&tb.extraUpd();
+}
+function setTab(i){
+  S.tab=i;const tb=TABS[i];MSG=null;
+  tb.v={};tb.groups.forEach(gr=>gr.items.forEach(it=>{if(it.k&&it.d!==undefined)tb.v[it.k]=it.d;}));tb.toggles.forEach(t=>{tb.v[t.k]=t.d;});
+  tb.init&&tb.init();tb.reset();
+  buildControls(tb);buildBar(tb);buildEqs(tb);buildCards(tb);
+  $('#sTitle').textContent=tb.title;$('#sCap').textContent=tb.cap;
+  $('#extra').innerHTML=tb.extraHTML?tb.extraHTML():'';tb.extraInit&&tb.extraInit();
+  document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('on',j===i));
+  refreshVals();syncToggles();updPanels();
+}
+
+/* ---------- static UI wiring ---------- */
+TABS.forEach((tb,i)=>{const b=el('button','tab',tb.name);b.onclick=()=>setTab(i);$('#tabs').append(b);});
+const MIS=[['The tension is the restoring force','The restoring force is mg sinθ; tension is along the string'],['A heavier bob swings faster','The mass cancels: same L and g, same T'],
+ ['A bigger push makes a longer period','For small angles T does not depend on the amplitude'],['L is the thread length only','L is measured to the centre of the bob'],
+ ['sinθ ≈ θ with θ in degrees','θ must be in radians'],['The pendulum is SHM at any angle','Only for small angles (about < 10°)']];
+MIS.forEach(m=>{const c=el('button','fc','<div class="fci"><div class="fa"><span class="mk">✗</span>'+m[0]+'</div><div class="fb"><span class="mk">✓</span>'+m[1]+'</div></div>');c.onclick=()=>c.classList.toggle('flip');$('#flips').append(c);});
+
+function togglePlay(){S.playing=!S.playing;$('#btnPlay').textContent=S.playing?'⏸ Pause':'▶ Play';$('#btnPlay').classList.toggle('pri',S.playing);}
+$('#btnPlay').onclick=togglePlay;
+$('#btnReset').onclick=()=>{MSG=null;TB().reset();updPanels();};
+$('#btnSlow').onclick=()=>{S.slow=!S.slow;$('#btnSlow').classList.toggle('on',S.slow);};
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);$('#btnTheme').textContent=t==='dark'?'☀':'🌙';readColors();}
+$('#btnTheme').onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';applyTheme(t);lsSet('pend23a_theme',t);};
+function toggleFs(){try{if(!document.fullscreenElement){if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}else if(document.exitFullscreen)document.exitFullscreen();}catch(e){}}
+$('#btnFs').onclick=toggleFs;
+document.addEventListener('fullscreenchange',()=>{$('#fsIcon').textContent=document.fullscreenElement?'🗗':'⛶';setTimeout(resize,60);});
+$('#chip').onclick=e=>{e.stopPropagation();$('#dlist').classList.toggle('open');};
+document.addEventListener('click',e=>{if(!e.target.closest('.chip'))$('#dlist').classList.remove('open');});
+document.addEventListener('keydown',e=>{
+  const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA')return;
+  if(e.code==='Space'){e.preventDefault();togglePlay();}else if(e.key==='f'||e.key==='F'){toggleFs();}
+});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),tb=TB();tb.onClick&&tb.onClick(e.clientX-r.left,e.clientY-r.top);});
+window.addEventListener('resize',resize);
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>resize());ro.observe($('#sceneWrap'));ro.observe($('#graphWrap'));}
+
+/* ---------- main loop ---------- */
+let last=performance.now(),acc=0;
+function frame(now){
+  const dt=clamp((now-last)/1000,0,.05);last=now;const tb=TB();
+  if(S.playing&&dt>0)tb.step(dt*(S.slow?.25:1));
+  cx.clearRect(0,0,SW,SH);cx.fillStyle=C.card;cx.fillRect(0,0,SW,SH);tb.draw(cx,SW,SH);drawMsg(cx,SW,SH);
+  gx.clearRect(0,0,GW,GH);gx.fillStyle=C.card;gx.fillRect(0,0,GW,GH);tb.graph(gx,GW,GH);
+  acc+=dt;if(acc>.1){acc=0;updPanels();}
+  requestAnimationFrame(frame);
+}
+
+/* ---------- start (light mode is the default) ---------- */
+applyTheme(lsGet('pend23a_theme')==='dark'?'dark':'light');
+resize();updChip();buildDList();setTab(0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{});
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
